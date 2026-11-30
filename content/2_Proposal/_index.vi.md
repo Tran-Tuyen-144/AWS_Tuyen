@@ -15,11 +15,23 @@ Cloud Library là đề tài nhóm trong chương trình First Cloud AI Journey.
 
 Phần việc cá nhân tập trung vào frontend React/Vite. Các màn hình chính gồm danh mục, khu vực đọc và nghe sách, thông báo mượn, bản thảo và bộ lọc quản lý. Backend, dữ liệu và vận hành AWS được phân công trong nhóm. Phần Workshop trình bày chi tiết công việc frontend, bản kiểm thử trên máy và việc đối chiếu với mã nguồn tích hợp.
 
+[Xem giải pháp đề xuất](#giai-phap-de-xuat)
+
 {{< section_link ref="/5_Workshop" text="Xem Workshop frontend Cloud Library" >}}
 
-### 2. bài toán và phạm vi
+### 2. bài toán và giải pháp đề xuất {#2-bài-toán-và-phạm-vi}
 
-Khi thông tin sách giấy, tệp sách số và phiếu mượn nằm ở các nơi khác nhau, độc giả phải tra cứu nhiều lần để biết có thể đọc hoặc mượn một đầu sách hay không. Nhân sự thư viện cũng khó đối chiếu yêu cầu với số bản đang sẵn sàng. Nhóm đề xuất đưa các thao tác này vào một ứng dụng và quản lý quyền theo từng vai trò.
+Khi thông tin sách giấy, tệp sách số và phiếu mượn nằm ở các nơi khác nhau, độc giả phải tra cứu nhiều lần để biết có thể đọc hoặc mượn một đầu sách hay không. Nhân sự thư viện cũng khó đối chiếu yêu cầu với số bản đang sẵn sàng.
+
+#### giải pháp đề xuất {#giai-phap-de-xuat}
+
+Nhóm đề xuất một danh mục Cloud Library dùng chung cho sách giấy và sách số. Từ trang chi tiết của một đầu sách, độc giả có thể mở nội dung số được cấp quyền hoặc gửi yêu cầu mượn sách giấy. Trạng thái phiếu và thông báo được cập nhật trong tài khoản để độc giả biết yêu cầu đang chờ, đã duyệt hay đã trả sách.
+
+Tác giả gửi bản thảo qua khu vực riêng. Quản trị viên xét duyệt trước khi nội dung xuất hiện trong danh mục. Thủ thư xử lý yêu cầu, bàn giao và nhận trả trên cùng hệ thống để đối chiếu phiếu với số bản còn sẵn.
+
+Giao diện React/Vite gọi API để lấy dữ liệu theo vai trò. Amazon Cognito xác minh danh tính, backend kiểm tra quyền và trạng thái nghiệp vụ, DynamoDB lưu bản ghi, còn S3 lưu tệp sách. Mục kiến trúc bên dưới mô tả chi tiết cách các dịch vụ kết nối.
+
+#### phạm vi theo vai trò
 
 | Vai trò | Nghiệp vụ trong phạm vi |
 | --- | --- |

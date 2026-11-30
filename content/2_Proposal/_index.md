@@ -15,11 +15,23 @@ Cloud Library is a team project for the First Cloud AI Journey internship. It br
 
 My contribution focuses on the React/Vite frontend, including the catalog, reader and audio controls, loan notifications, drafts, and management filters. The team shares responsibility for APIs, data, and AWS operations. The Workshop documents the frontend work, local testing, and comparison with the integrated code.
 
+[Read the proposed solution](#proposed-solution)
+
 {{< section_link ref="/5_Workshop" text="Open the Cloud Library frontend workshop" >}}
 
-### 2. problem and scope
+### 2. problem and proposed solution {#2-problem-and-scope}
 
-When book records, digital files, and circulation requests live in separate places, readers need several lookups to tell whether a title can be read online or borrowed. Staff also need a reliable way to match requests with available copies. The proposed application puts these tasks in one interface and assigns permissions by role.
+When book records, digital files, and circulation requests live in separate places, readers need several lookups to tell whether a title can be read online or borrowed. Staff also need a reliable way to match requests with available copies.
+
+#### proposed solution {#proposed-solution}
+
+The team proposes one Cloud Library catalog for both physical and digital books. From a title’s details page, readers can open digital material they have access to or request a physical copy. The account view shows request status and notifications so readers can see when a loan is pending, approved, or returned.
+
+Authors submit manuscripts in a dedicated workspace. Administrators review submissions before publication, and librarians use the same system to process requests, check out copies, and record returns against available inventory.
+
+The React/Vite frontend calls the API for role-specific data. Amazon Cognito verifies identity, the backend checks permissions and business states, DynamoDB stores records, and S3 holds book files. The architecture section below explains how these services connect.
+
+#### scope by role
 
 | Role | Scope |
 | --- | --- |
