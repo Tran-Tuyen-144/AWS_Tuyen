@@ -1,13 +1,5 @@
 # Workshop cá nhân · Trần Mộng Tuyền
-
-## mở bản xem trước trên Windows
-
-1. Nhấp phải vào tệp ZIP, chọn **Extract All… / Giải nén tất cả…**.
-2. Mở thư mục `AWS_Tuyen` vừa giải nén.
-3. Nhấp đúp `WORKSHOP.html`. Tệp mở bản tiếng Việt trong trình duyệt. Chọn **English** ở đầu trang hoặc trong menu để đổi ngôn ngữ.
-
-Có thể mở thẳng `public/vi/index.html` hoặc `public/index.html`. Bản HTML dựng sẵn đã đi kèm ảnh, sơ đồ và video. Các liên kết đến tài liệu AWS và GitHub mở khi có Internet.
-
+link: https://tran-tuyen-144.github.io/AWS_Tuyen/vi/ 
 ## cây thư mục
 
 ```text
@@ -36,22 +28,6 @@ AWS_Tuyen/
 └── public/
 ```
 
-## sửa và dựng lại
-
-Sửa `_index.vi.md` cho tiếng Việt hoặc `_index.md` cho tiếng Anh tại mục tương ứng. Theme đã có trong thư mục mã nguồn. Dựng và xem thử với Hugo 0.134.3.
-
-```powershell
-hugo server
-```
-
-Trên máy có Hugo và Python 3, chạy hai lệnh sau để dựng lại bản mở trực tiếp.
-
-```powershell
-hugo --cleanDestinationDir
-py -3 scripts/make_offline.py
-```
-
-Dùng `python` hoặc `python3` nếu đó là lệnh Python trên máy. Có thể đặt địa chỉ website qua `hugo --baseURL <địa-chỉ>` khi chuẩn bị bản triển khai qua HTTP. Khi dựng bản mở trực tiếp, dùng `baseURL` trong `config.toml`.
 
 ## bài thực hành
 
