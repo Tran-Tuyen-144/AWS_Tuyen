@@ -28,8 +28,3 @@ AWS_Tuyen/
 └── public/
 ```
 
-
-## bài thực hành
-
-Mã HTML/CSS, hai script kiểm tra, mẫu CloudFormation, kết quả cục bộ và sơ đồ draw.io nằm trong `static/lab_frontend_static/`. Nhật ký dừng ở 27/11/2026. Bài lab được triển khai và kiểm thử trên AWS ở Sydney ngày 29/11/2026. Mục 5.5 có kết quả cục bộ, ba mã HTTP trên AWS và hai ảnh minh chứng.
-
