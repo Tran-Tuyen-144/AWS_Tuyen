@@ -19,10 +19,6 @@ linkTitle: "Tuần 10"
 | 26/11 | Em ghi mốc bàn giao mã Cloud Library Complete. | Nhóm có mã và ghi chú liên quan để đối chiếu. |
 | 27/11 | Bài website tĩnh được chạy mẫu cục bộ. | Trang chủ và CSS trả HTTP 200, đường dẫn thiếu trả HTTP 404. Phần kiểm tra trên AWS vẫn đang chờ. |
 
-## điều em rút ra
-
-Em ghi riêng kết quả đã kiểm tra trên gói và các bước sẽ kiểm tra khi có môi trường AWS.
-
 ## minh chứng
 
 {{< media src="images/worklog/tuan_10_dong_goi_frontend.png" alt="Các bước đóng gói frontend" caption="Các bước đóng gói frontend" class="" >}}

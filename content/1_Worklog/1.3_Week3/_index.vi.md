@@ -18,10 +18,6 @@ linkTitle: "Tuần 3"
 | Bảng định tuyến | Em đọc tuyến `0.0.0.0/0` ở subnet riêng tư đến NAT, sau đó đọc tuyến của subnet công khai đến Internet Gateway. | Em ghi lại điểm đến của mỗi chặng trên sơ đồ. |
 | Phạm vi | Em đối chiếu ví dụ EC2 với bài website tĩnh. | Em giải thích được vì sao bài cá nhân dùng S3 và CloudFront để phục vụ tệp. |
 
-## điều em rút ra
-
-Phần học này dùng sơ đồ và bảng định tuyến minh họa.
-
 ## minh chứng
 
 {{< media src="images/worklog/tuan_3_bang_dinh_tuyen_ipv4.png" alt="Hai tuyến mặc định trong ví dụ IPv4" caption="Hai tuyến mặc định trong ví dụ IPv4" class="" >}}

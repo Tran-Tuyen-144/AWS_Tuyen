@@ -18,10 +18,6 @@ linkTitle: "Tuần 5"
 | 21/10 | Em cập nhật luồng thông báo và xem lại cách trang Khám phá gợi ý sách còn bản. | Khi đánh dấu đã đọc gặp lỗi, hộp thoại vẫn mở và cho người dùng biết lỗi. |
 | Bàn giao | Em ghi trạng thái đã đọc và mã phiếu mượn giao diện cần mở. | Đây là hai điểm có thể kiểm tra lại khi đối chiếu với API. |
 
-## điều em rút ra
-
-Giao diện cần cho người dùng biết nếu một bước trong luồng chưa thành công.
-
 ## minh chứng
 
 {{< media src="images/worklog/tuan_5_thong_bao_muon_sach.png" alt="Mở phiếu mượn từ thông báo" caption="Mở phiếu mượn từ thông báo" class="" >}}

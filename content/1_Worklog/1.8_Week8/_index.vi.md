@@ -18,10 +18,6 @@ linkTitle: "Tuần 8"
 | HTTP | Em chọn ba đường dẫn `/`, `/assets/style.css` và `/missing.css`. | Kết quả dự kiến lần lượt là 200, 200 và 404. |
 | Chạy lại | Em gộp bước dò tệp và kiểm tra HTTP thành một quy trình. | Có thể dùng lại quy trình đó cho gói bài lab. |
 
-## điều em rút ra
-
-Kiểm tra riêng CSS giúp phát hiện đường dẫn sai dù trang chủ vẫn mở.
-
 ## minh chứng
 
 {{< media src="images/worklog/tuan_8_ba_phep_thu_http.png" alt="Ba trường hợp HTTP cần kiểm tra" caption="Ba trường hợp HTTP cần kiểm tra" class="" >}}

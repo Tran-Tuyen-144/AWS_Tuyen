@@ -18,10 +18,6 @@ linkTitle: "Week 1"
 | Practical review | I checked what happens if the stylesheet path is wrong. | I added a separate CSS request to the test checklist. |
 | 26 Sep | I attended The Thinking Behind Building the Bot. | I took away a way to start an AI feature from a concrete question and available data. |
 
-## takeaway
-
-When a page loads without its formatting, inspect the asset request first.
-
 ## evidence
 
 {{< media src="images/worklog/tuan_1_html_va_css.png" alt="The HTML link to the stylesheet" caption="The HTML link to the stylesheet" class="" >}}

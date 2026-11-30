@@ -18,10 +18,6 @@ linkTitle: "Week 4"
 | Test cases | I chose three actions to review with sample data: open Explore, toggle a favorite and choose a category. | I wrote down the visible outcome of each action. |
 | 16 Oct | I updated the navigation and book carousel flow. | The source records the way the app passes data and actions into the book carousel. |
 
-## takeaway
-
-I can trace a visible action back to a handler in React.
-
 ## evidence
 
 {{< media src="images/worklog/tuan_4_book_carousel.png" alt="Data passed into the carousel" caption="Data passed into the carousel" class="" >}}

@@ -14,7 +14,6 @@ Cloud Library là đồ án nhóm kết hợp quản lý sách giấy với thư
 Em phụ trách giao diện React/Vite. Phạm vi ghi nhận gồm bố cục, danh mục và kệ sách, khu vực đọc và nghe sách, thông báo mượn, màn hình tác giả và bộ lọc quản lý. Bản giao diện dùng dữ liệu mẫu trong giai đoạn phát triển ban đầu. Khi gộp với bản chung, các màn hình được nối vào API theo khả năng của từng luồng. Nhánh `final` dùng để đối chiếu kiến trúc tích hợp của nhóm.
 
 - [Mã nguồn dự án · nhánh final](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/tree/final)
-- [Workshop của Munbetis · tài liệu tham khảo cách tổ chức](https://munbetis.github.io/fcaj-internship-report/vi/5-workshop/)
 
 ## nội dung workshop
 

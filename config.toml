@@ -19,10 +19,31 @@ disableKinds = ["taxonomy", "term"]
   weight = 2
 
 [[languages.en.menu.shortcuts]]
-  name = "AWS Study Group"
+  name = "<i class='fab fa-aws fa-fw' aria-hidden='true'></i> AWS Study Group - Blog"
   url = "https://awsstudygroup.com/"
   weight = 1
-[[languages.vi.menu.shortcuts]]
-  name = "Cộng đồng AWS Study Group"
+
+[[languages.en.menu.shortcuts]]
+  name = "<i class='fab fa-facebook fa-fw' aria-hidden='true'></i> AWS Study Group - FB Group"
   url = "https://www.facebook.com/groups/awsstudygroupfcj"
+  weight = 2
+
+[[languages.en.menu.shortcuts]]
+  name = "<i class='fab fa-github fa-fw' aria-hidden='true'></i> My GitHub"
+  url = "https://github.com/Tran-Tuyen-144"
+  weight = 3
+
+[[languages.vi.menu.shortcuts]]
+  name = "<i class='fab fa-aws fa-fw' aria-hidden='true'></i> AWS Study Group - Blog"
+  url = "https://awsstudygroup.com/"
   weight = 1
+
+[[languages.vi.menu.shortcuts]]
+  name = "<i class='fab fa-facebook fa-fw' aria-hidden='true'></i> AWS Study Group - FB Group"
+  url = "https://www.facebook.com/groups/awsstudygroupfcj"
+  weight = 2
+
+[[languages.vi.menu.shortcuts]]
+  name = "<i class='fab fa-github fa-fw' aria-hidden='true'></i> My GitHub"
+  url = "https://github.com/Tran-Tuyen-144"
+  weight = 3

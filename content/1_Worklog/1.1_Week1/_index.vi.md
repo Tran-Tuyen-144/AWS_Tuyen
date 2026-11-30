@@ -18,10 +18,6 @@ linkTitle: "Tuần 1"
 | Rà bài mẫu | Em xem tình huống đường dẫn CSS sai. | Em bổ sung phép thử mở riêng tệp CSS vào danh sách kiểm tra. |
 | 26/09 | Em tham dự The Thinking Behind Building the Bot. | Em hiểu cách bắt đầu một tính năng AI từ câu hỏi cụ thể và dữ liệu sẵn có. |
 
-## điều em rút ra
-
-Khi trang vẫn hiện chữ nhưng mất định dạng, em sẽ xem yêu cầu tải tài nguyên trước.
-
 ## minh chứng
 
 {{< media src="images/worklog/tuan_1_html_va_css.png" alt="Khai báo đường dẫn CSS trong HTML" caption="Khai báo đường dẫn CSS trong HTML" class="" >}}

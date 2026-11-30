@@ -18,10 +18,6 @@ linkTitle: "Week 8"
 | HTTP | I selected `/`, `/assets/style.css` and `/missing.css`. | I assigned expected responses of 200, 200 and 404. |
 | Repeatability | I put the file checks and requests in one sequence. | The same sequence can be repeated for the packaged lab. |
 
-## takeaway
-
-Checking CSS separately catches a broken path even when the homepage opens.
-
 ## evidence
 
 {{< media src="images/worklog/tuan_8_ba_phep_thu_http.png" alt="Three HTTP cases in the local checklist" caption="Three HTTP cases in the local checklist" class="" >}}

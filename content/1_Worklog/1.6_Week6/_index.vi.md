@@ -18,10 +18,6 @@ linkTitle: "Tuần 6"
 | 27/10 | Em sửa phần lưu để lấy dữ liệu từ biểu mẫu và truyền phiên bản dự kiến khi cần. | Khi tích hợp API, nhóm có trường để biết tác giả đang sửa phiên bản nào. |
 | 30/10 | Em rà bộ lọc từ khóa và trạng thái của trang quản lý, rồi ghi mốc frontend v1.1. | Nhóm có một bản mã rõ ràng để đối chiếu về sau. |
 
-## điều em rút ra
-
-Em có thể mô tả những gì cần kiểm tra sau khi bấm lưu.
-
 ## minh chứng
 
 {{< media src="images/worklog/tuan_6_luu_ban_thao.png" alt="Xử lý lưu bản thảo của tác giả" caption="Xử lý lưu bản thảo của tác giả" class="" >}}

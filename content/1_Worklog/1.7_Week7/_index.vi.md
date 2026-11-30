@@ -18,10 +18,6 @@ linkTitle: "Tuần 7"
 | Quyền đọc | Em đối chiếu `s3:GetObject` với ARN của các object trong bucket. | Em thấy quyền cấp ở đây là quyền đọc tệp. |
 | Điều kiện | Em kiểm tra `AWS:SourceArn` trỏ đến distribution trong template. | Em ghi hai phép thử AWS qua CloudFront và qua URL object S3. |
 
-## điều em rút ra
-
-Em có thể rà chính sách qua template trong lúc chưa chạy được trên AWS.
-
 ## minh chứng
 
 {{< media src="images/worklog/tuan_7_s3_bucket_policy.png" alt="Bucket policy giới hạn quyền cho CloudFront" caption="Bucket policy giới hạn quyền cho CloudFront" class="" >}}

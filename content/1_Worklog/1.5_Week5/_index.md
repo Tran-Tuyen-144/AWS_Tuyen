@@ -18,10 +18,6 @@ linkTitle: "Week 5"
 | 21 Oct | I updated the notification flow and reviewed how Explore suggests available books. | When marking a notification fails, the dialog stays available and shows the error. |
 | Handover | I recorded the expected outcomes for the read status and the loan record opened by the UI. | These outcomes can be checked again against the API during integration. |
 
-## takeaway
-
-The interface keeps the user informed when part of the flow fails.
-
 ## evidence
 
 {{< media src="images/worklog/tuan_5_thong_bao_muon_sach.png" alt="Opening the loan request from a notification" caption="Opening the loan request from a notification" class="" >}}

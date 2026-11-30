@@ -14,7 +14,6 @@ Cloud Library is a team project that brings physical and digital collections int
 My contribution focused on React and Vite screens, including the layout, catalog, shelves, reader and audio controls, loan notifications, author workspace, and management filters. Early frontend development used sample data. The merged application connects these screens to the team API where supported. The `final` branch documents the team's integrated architecture.
 
 - [Project source · final branch](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/tree/final)
-- [Munbetis's Workshop · structure reference](https://munbetis.github.io/fcaj-internship-report/vi/5-workshop/)
 
 ## workshop contents
 

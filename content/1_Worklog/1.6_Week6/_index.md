@@ -18,10 +18,6 @@ linkTitle: "Week 6"
 | 27 Oct | I updated the save handler to read form data and pass the expected revision when needed. | The API integration can check which revision the author was editing. |
 | 30 Oct | I reviewed keyword and status filtering in the Management UI and recorded the frontend v1.1 milestone. | I left a clear version for the team to use in later comparisons. |
 
-## takeaway
-
-My handover notes include what to check after pressing Save.
-
 ## evidence
 
 {{< media src="images/worklog/tuan_6_luu_ban_thao.png" alt="Saving a draft in the author interface" caption="Saving a draft in the author interface" class="" >}}

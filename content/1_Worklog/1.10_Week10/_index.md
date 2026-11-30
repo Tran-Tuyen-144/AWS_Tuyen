@@ -19,10 +19,6 @@ linkTitle: "Week 10"
 | 26 Nov | I recorded the Cloud Library Complete source handover. | The code and related notes were available for the group. |
 | 27 Nov | The small static website was run locally. | The homepage and CSS returned HTTP 200. The missing path returned HTTP 404. AWS checks remained pending. |
 
-## takeaway
-
-I separated checks performed on the package from checks to perform in AWS.
-
 ## evidence
 
 {{< media src="images/worklog/tuan_10_dong_goi_frontend.png" alt="Frontend archive preparation" caption="Frontend archive preparation" class="" >}}

@@ -18,10 +18,6 @@ linkTitle: "Week 3"
 | Route tables | I followed the private subnet’s `0.0.0.0/0` route to NAT and the public subnet route to the internet gateway. | I recorded each next hop in the diagram. |
 | Scope | I reviewed the EC2 example alongside the static-site workshop. | I could explain why the chosen workshop uses S3 and CloudFront to serve files. |
 
-## takeaway
-
-The route study was diagram-based. The example did not require a new AWS environment.
-
 ## evidence
 
 {{< media src="images/worklog/tuan_3_bang_dinh_tuyen_ipv4.png" alt="IPv4 routes in the example" caption="IPv4 routes in the example" class="" >}}

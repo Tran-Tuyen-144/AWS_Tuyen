@@ -39,3 +39,28 @@ if (queryInput && results && pageIndex) {
     if (!event.target.closest(".workshop-search")) results.hidden = true;
   });
 }
+
+// Older published pages have a single shortcut. Update it to match new Hugo pages.
+const shortcuts = document.querySelector("#shortcuts");
+const shortcutList = shortcuts?.querySelector("ul");
+if (shortcutList?.children.length === 1) {
+  const links = [
+    ["aws", "AWS Study Group - Blog", "https://awsstudygroup.com/"],
+    ["facebook", "AWS Study Group - FB Group", "https://www.facebook.com/groups/awsstudygroupfcj"],
+    ["github", "My GitHub", "https://github.com/Tran-Tuyen-144"],
+  ];
+  const rows = links.map(([brand, label, url]) => {
+    const row = document.createElement("li");
+    const link = document.createElement("a");
+    const icon = document.createElement("i");
+    icon.className = "fab fa-" + brand + " fa-fw";
+    icon.setAttribute("aria-hidden", "true");
+    link.className = "padding";
+    link.href = url;
+    link.append(icon, " " + label);
+    row.append(link);
+    return row;
+  });
+  shortcuts.querySelector("h3").textContent = "More";
+  shortcutList.replaceChildren(...rows);
+}

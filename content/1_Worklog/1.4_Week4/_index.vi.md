@@ -18,10 +18,6 @@ linkTitle: "Tuần 4"
 | Trường hợp thử | Em chọn ba thao tác với dữ liệu mẫu gồm mở Khám phá, bật/tắt yêu thích và chọn thể loại. | Em ghi điểm cần quan sát trên giao diện cho từng thao tác. |
 | 16/10 | Em cập nhật luồng điều hướng và cụm sách. | Mã nguồn thể hiện rõ cách ứng dụng truyền dữ liệu và thao tác vào cụm sách. |
 
-## điều em rút ra
-
-Em có thể lần từ một thao tác nhìn thấy trên giao diện về hàm xử lý React.
-
 ## minh chứng
 
 {{< media src="images/worklog/tuan_4_book_carousel.png" alt="Dữ liệu truyền vào cụm sách" caption="Dữ liệu truyền vào cụm sách" class="" >}}

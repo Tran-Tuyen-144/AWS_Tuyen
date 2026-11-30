@@ -88,3 +88,6 @@
   #body .padding { padding: 1rem 1.15rem 2rem; }
   #body #body-inner > h1 { margin-block: 1.25rem; }
 }
+
+#sidebar #shortcuts h3 { color: #97abc3; margin-bottom: .5rem; }
+#sidebar #shortcuts li > a { font-size: 1rem; }
