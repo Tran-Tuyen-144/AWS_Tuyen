@@ -1,0 +1,6 @@
+<ul class="workshop-page-list">
+{{ range .Page.Pages.ByWeight }}
+  <li><a href="{{ .RelPermalink }}">{{ safeHTML .Params.pre }}{{ .LinkTitle }}</a>
+    {{ with .Description }}<span>{{ . }}</span>{{ end }}</li>
+{{ end }}
+</ul>

@@ -1,0 +1,10 @@
+{{ partial "header.html" . }}
+<span id="sidebar-toggle-span">
+  <a href="#" id="sidebar-toggle" data-sidebar-toggle=""
+     aria-label="{{ if eq .Lang "vi" }}Mở mục lục{{ else }}Open navigation{{ end }}">
+    <i class="fas fa-bars" aria-hidden="true"></i>
+    {{ if eq .Lang "vi" }}Mục lục{{ else }}Navigation{{ end }}
+  </a>
+</span>
+{{ .Content }}
+{{ partial "footer.html" . }}

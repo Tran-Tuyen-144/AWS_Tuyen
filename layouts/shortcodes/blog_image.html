@@ -1,0 +1,2 @@
+{{- $src := printf "images/baiviet/%s" (.Get "file") -}}
+<img class="blog-image" src="{{ $src | relURL }}" alt="{{ .Get "alt" }}" width="{{ .Get "width" }}" height="{{ .Get "height" }}" loading="lazy" decoding="async" style="max-width:100%;height:auto">

@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en" class="js csstransforms3d">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="Hugo 0.134.3">
+    <meta
+  name="description"
+  content="19–23 Oct 2026"
+/>
+<meta name="author" content="Trần Mộng Tuyền" />
+
+    <link rel="icon" href="../../images/favicon.png" type="image/png">
+
+    <title>Week 5 · Loan notifications and reading history :: Internship Report</title>
+
+    
+    <link href="../../css/nucleus.css" rel="stylesheet">
+    <link href="../../css/fontawesome_all.min.css" rel="stylesheet">
+    <link href="../../css/hybrid.css" rel="stylesheet">
+    <link href="../../css/featherlight.min.css" rel="stylesheet">
+    <link href="../../css/perfect_scrollbar.min.css" rel="stylesheet">
+    <link href="../../css/auto_complete.css" rel="stylesheet">
+    <link href="../../css/atom_one_dark_reasonable.css" rel="stylesheet">
+    <link href="../../css/theme.css" rel="stylesheet">
+    <link href="../../css/hugo_theme.css" rel="stylesheet">
+    
+    <link href="../../css/theme_workshop.css" rel="stylesheet">
+    
+    <link href="../../css/workshop_personal.css" rel="stylesheet">
+
+    <script src="../../js/jquery_3.3.1.min.js"></script>
+
+    <style>
+      :root #header + #content > #left > #rlblock_left{
+          display:none !important;
+      }
+      
+    </style>
+    
+
+  </head>
+  <body class="" data-url="/1_worklog/1.5_week5/">
+    <nav
+  id="sidebar"
+  class=""
+>
+   
+  <div id="header-wrapper">
+    <div id="header"><a id="logo" href="../../index.html" aria-label="Internship Report">
+
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="30%"><defs><style>.cls-1{fill:#fff;}.cls-2{fill:#fff;fill-rule:evenodd;}</style></defs><title>AWS-Logo_White-Color</title><path class="cls-1" d="M14.09,10.85a4.7,4.7,0,0,0,.19,1.48,7.73,7.73,0,0,0,.54,1.19.77.77,0,0,1,.12.38.64.64,0,0,1-.32.49l-1,.7a.83.83,0,0,1-.44.15.69.69,0,0,1-.49-.23,3.8,3.8,0,0,1-.6-.77q-.25-.42-.51-1a6.14,6.14,0,0,1-4.89,2.3,4.54,4.54,0,0,1-3.32-1.19,4.27,4.27,0,0,1-1.22-3.2A4.28,4.28,0,0,1,3.61,7.75,6.06,6.06,0,0,1,7.69,6.46a12.47,12.47,0,0,1,1.76.13q.92.13,1.91.36V5.73a3.65,3.65,0,0,0-.79-2.66A3.81,3.81,0,0,0,7.86,2.3a7.71,7.71,0,0,0-1.79.22,12.78,12.78,0,0,0-1.79.57,4.55,4.55,0,0,1-.58.22l-.26,0q-.35,0-.35-.52V2a1.09,1.09,0,0,1,.12-.58,1.2,1.2,0,0,1,.47-.35A10.88,10.88,0,0,1,5.77.32,10.19,10.19,0,0,1,8.36,0a6,6,0,0,1,4.35,1.35,5.49,5.49,0,0,1,1.38,4.09ZM7.34,13.38a5.36,5.36,0,0,0,1.72-.31A3.63,3.63,0,0,0,10.63,12,2.62,2.62,0,0,0,11.19,11a5.63,5.63,0,0,0,.16-1.44v-.7a14.35,14.35,0,0,0-1.53-.28,12.37,12.37,0,0,0-1.56-.1,3.84,3.84,0,0,0-2.47.67A2.34,2.34,0,0,0,5,11a2.35,2.35,0,0,0,.61,1.76A2.4,2.4,0,0,0,7.34,13.38Zm13.35,1.8a1,1,0,0,1-.64-.16,1.3,1.3,0,0,1-.35-.65L15.81,1.51a3,3,0,0,1-.15-.67.36.36,0,0,1,.41-.41H17.7a1,1,0,0,1,.65.16,1.4,1.4,0,0,1,.33.65l2.79,11,2.59-11A1.17,1.17,0,0,1,24.39.6a1.1,1.1,0,0,1,.67-.16H26.4a1.1,1.1,0,0,1,.67.16,1.17,1.17,0,0,1,.32.65L30,12.39,32.88,1.25A1.39,1.39,0,0,1,33.22.6a1,1,0,0,1,.65-.16h1.54a.36.36,0,0,1,.41.41,1.36,1.36,0,0,1,0,.26,3.64,3.64,0,0,1-.12.41l-4,12.86a1.3,1.3,0,0,1-.35.65,1,1,0,0,1-.64.16H29.25a1,1,0,0,1-.67-.17,1.26,1.26,0,0,1-.32-.67L25.67,3.64,23.11,14.34a1.26,1.26,0,0,1-.32.67,1,1,0,0,1-.67.17Zm21.36.44a11.28,11.28,0,0,1-2.56-.29,7.44,7.44,0,0,1-1.92-.67,1,1,0,0,1-.61-.93v-.84q0-.52.38-.52a.9.9,0,0,1,.31.06l.42.17a8.77,8.77,0,0,0,1.83.58,9.78,9.78,0,0,0,2,.2,4.48,4.48,0,0,0,2.43-.55,1.76,1.76,0,0,0,.86-1.57,1.61,1.61,0,0,0-.45-1.16A4.29,4.29,0,0,0,43,9.22l-2.41-.76A5.15,5.15,0,0,1,38,6.78a3.94,3.94,0,0,1-.83-2.41,3.7,3.7,0,0,1,.45-1.85,4.47,4.47,0,0,1,1.19-1.37A5.27,5.27,0,0,1,40.51.29,7.4,7.4,0,0,1,42.6,0a8.87,8.87,0,0,1,1.12.07q.57.07,1.08.19t.95.26a4.27,4.27,0,0,1,.7.29,1.59,1.59,0,0,1,.49.41.94.94,0,0,1,.15.55v.79q0,.52-.38.52a1.76,1.76,0,0,1-.64-.2,7.74,7.74,0,0,0-3.2-.64,4.37,4.37,0,0,0-2.21.47,1.6,1.6,0,0,0-.79,1.48,1.58,1.58,0,0,0,.49,1.18,4.94,4.94,0,0,0,1.83.92L44.55,7a5.08,5.08,0,0,1,2.57,1.6A3.76,3.76,0,0,1,47.9,11a4.21,4.21,0,0,1-.44,1.93,4.4,4.4,0,0,1-1.21,1.47,5.43,5.43,0,0,1-1.85.93A8.25,8.25,0,0,1,42.05,15.62Z"></path><path class="cls-2" d="M45.19,23.81C39.72,27.85,31.78,30,25,30A36.64,36.64,0,0,1,.22,20.57c-.51-.46-.06-1.09.56-.74A49.78,49.78,0,0,0,25.53,26.4,49.23,49.23,0,0,0,44.4,22.53C45.32,22.14,46.1,23.14,45.19,23.81Z"></path><path class="cls-2" d="M47.47,21.21c-.7-.9-4.63-.42-6.39-.21-.53.06-.62-.4-.14-.74,3.13-2.2,8.27-1.57,8.86-.83s-.16,5.89-3.09,8.35c-.45.38-.88.18-.68-.32C46.69,25.8,48.17,22.11,47.47,21.21Z"></path></svg>
+
+</a>
+</div>
+     <div class="searchbox workshop-search">
+  <label for="workshop-query"><i class="fas fa-search" aria-hidden="true"></i></label>
+  <input id="workshop-query" type="search" aria-label="Search..."
+         placeholder="Search..." autocomplete="off" aria-controls="workshop-results">
+  <div class="workshop-results" id="workshop-results" hidden
+       data-empty="No matching pages"></div>
+</div>
+<template id="workshop-index">
+  <a href="../../4_eventparticipated/4.1_event1/index.html" data-terms="The Thinking Behind Building the Bot">AI agent talkshow</a><a href="../../3_blogsposted/3.1_blog1/index.html" data-terms="HIGH AVAILABILITY AND FAULT TOLERANCE ON AWS">HA and fault tolerance</a><a href="../../index.html" data-terms="">Internship report</a><a href="../../5_workshop/5.1_overview/index.html" data-terms="introduction sample html css">Introduction</a><a href="../1.1_week1/index.html" data-terms="HTML CSS aws services">Week 1</a><a href="../index.html" data-terms="weekly internship log milestones">Worklog</a><a href="../../4_eventparticipated/4.2_event2/index.html" data-terms="AWS Cloud and AI Day Hanoi 2026">AWS Cloud and AI Day</a><a href="../../5_workshop/5.2_prerequisites/index.html" data-terms="requirements powershell python scripts">Prerequisites</a><a href="../../3_blogsposted/3.2_blog2/index.html" data-terms="WHY BACKUP STILL MATTERS WHEN AWS DATA IS REPLICATED">Replication and backup</a><a href="../1.2_week2/index.html" data-terms="AWS Cloud and AI Day Werner Vogels frontend testing sample data">Week 2</a><a href="../../2_proposal/index.html" data-terms="proposal hosting CloudFormation scope">Workshop proposal</a><a href="../../5_workshop/5.3_architecture/index.html" data-terms="architecture diagram drawio OAC cloudfront cache private s3">Architecture</a><a href="../../4_eventparticipated/4.3_event3/index.html" data-terms="Fireside Chat with Dr. Werner Vogels">Fireside Chat</a><a href="../../3_blogsposted/index.html" data-terms="facebook aws blogs">Knowledge-sharing posts</a><a href="../../3_blogsposted/3.3_blog3/index.html" data-terms="SECURITY GROUPS AND NETWORK ACLS IN AN AMAZON VPC">Security groups and network ACLs</a><a href="../1.3_week3/index.html" data-terms="IPv4 VPC NAT gateway subnet subnetting EC2">Week 3</a><a href="../../5_workshop/5.4_deployment/index.html" data-terms="deploy cloudformation validate-template s3 sync">Deploying the sample</a><a href="../../4_eventparticipated/index.html" data-terms="conference seminar watch party">Events participated</a><a href="../1.4_week4/index.html" data-terms="react frontend book BookCarousel explore category favorites">Week 4</a><a href="../../5_workshop/5.5_validation/index.html" data-terms="validation http 200 403 404 tests">Validation</a><a href="index.html" data-terms="loan notifications reading history requestID">Week 5</a><a href="../../5_workshop/index.html" data-terms="S3 CloudFront OAC AWS lab hosting CDN">Workshop</a><a href="../../5_workshop/5.6_cleanup/index.html" data-terms="cleanup delete stack s3 bucket">Clean up</a><a href="../../6_self_evaluation/index.html" data-terms="assessment progress teamwork frontend">Self-evaluation</a><a href="../1.6_week6/index.html" data-terms="draft management AuthorWorkspace expectedRevision">Week 6</a><a href="../../5_workshop/5.7_demo/index.html" data-terms="project video MP4 audio frontend React Gemini">Cloud Library demo</a><a href="../../7_feedback/index.html" data-terms="FCAJ reflection feedback program">Sharing and feedback</a><a href="../1.7_week7/index.html" data-terms="s3 bucket policy sourcearn origin access control">Week 7</a><a href="../1.8_week8/index.html" data-terms="local HTTP 200 404 css package">Week 8</a><a href="../1.9_week9/index.html" data-terms="cloudfront s3 diagram root object design">Week 9</a><a href="../1.10_week10/index.html" data-terms="lint build zip checksum handover package sha256">Week 10</a>
+</template>
+ 
+  </div>
+
+  <div class="highlightable">
+    <ul class="topics">
+               
+<li
+  data-nav-id="/1_worklog/"
+  title="Worklog"
+  class="dd-item 
+        parent
+        
+        
+        "
+>
+  <a href="../index.html">
+    <b>1.</b> Worklog 
+  </a>
+   
+  <ul>
+          
+            
+<li
+  data-nav-id="/1_worklog/1.1_week1/"
+  title="Week 1 · First week with AWS and static files"
+  class="dd-item 
+        
+        
+        
+        "
+>
+  <a href="../1.1_week1/index.html">
+    <b>1.1.</b> Week 1 
+  </a>
+   
+</li>
+    
+            
+<li
+  data-nav-id="/1_worklog/1.2_week2/"
+  title="Week 2 · attending events and testing the frontend"
+  class="dd-item 
+        
+        
+        
+        "
+>
+  <a href="../1.2_week2/index.html">
+    <b>1.2.</b> Week 2 
+  </a>
+   
+</li>
+    
+            
+<li
+  data-nav-id="/1_worklog/1.3_week3/"
+  title="Week 3 · Reading IPv4 routes in a VPC"
+  class="dd-item 
+        
+        
+        
+        "
+>
+  <a href="../1.3_week3/index.html">
+    <b>1.3.</b> Week 3 
+  </a>
+   
+</li>
+    
+            
+<li
+  data-nav-id="/1_worklog/1.4_week4/"
+  title="Week 4 · Book discovery and the carousel"
+  class="dd-item 
+        
+        
+        
+        "
+>
+  <a href="../1.4_week4/index.html">
+    <b>1.4.</b> Week 4 
+  </a>
+   
+</li>
+    
+            
+<li
+  data-nav-id="/1_worklog/1.5_week5/"
+  title="Week 5 · Loan notifications and reading history"
+  class="dd-item 
+        
+        active
+        
+        "
+>
+  <a href="index.html">
+    <b>1.5.</b> Week 5 
+  </a>
+   
+</li>
+    
+            
+<li
+  data-nav-id="/1_worklog/1.6_week6/"
+  title="Week 6 · Draft saving and Management filters"
+  class="dd-item 
+        
+        
+        
+        "
+>
+  <a href="../1.6_week6/index.html">
+    <b>1.6.</b> Week 6 
+  </a>
+   
+</li>
+    
+            
+<li
+  data-nav-id="/1_worklog/1.7_week7/"
+  title="Week 7 · S3 bucket policy for CloudFront"
+  class="dd-item 
+        
+        
+        
+        "
+>
+  <a href="../1.7_week7/index.html">
+    <b>1.7.</b> Week 7 
+  </a>
+   
+</li>
+    
+            
+<li
+  data-nav-id="/1_worklog/1.8_week8/"
+  title="Week 8 · Planning the local release checks"
+  class="dd-item 
+        
+        
+        
+        "
+>
+  <a href="../1.8_week8/index.html">
+    <b>1.8.</b> Week 8 
+  </a>
+   
+</li>
+    
+            
+<li
+  data-nav-id="/1_worklog/1.9_week9/"
+  title="Week 9 · Mapping the CloudFront and S3 request path"
+  class="dd-item 
+        
+        
+        
+        "
+>
+  <a href="../1.9_week9/index.html">
+    <b>1.9.</b> Week 9 
+  </a>
+   
+</li>
+    
+            
+<li
+  data-nav-id="/1_worklog/1.10_week10/"
+  title="Week 10 · Frontend handover and a local lab run"
+  class="dd-item 
+        
+        
+        
+        "
+>
+  <a href="../1.10_week10/index.html">
+    <b>1.10.</b> Week 10 
+  </a>
+   
+</li>
+     
+  </ul>
+  
+</li>
+           
+<li
+  data-nav-id="/2_proposal/"
+  title="Workshop proposal"
+  class="dd-item 
+        
+        
+        
+        "
+>
+  <a href="../../2_proposal/index.html">
+    <b>2.</b> Workshop proposal 
+  </a>
+   
+</li>
+           
+<li
+  data-nav-id="/3_blogsposted/"
+  title="Knowledge-sharing posts"
+  class="dd-item 
+        
+        
+        
+        "
+>
+  <a href="../../3_blogsposted/index.html">
+    <b>3.</b> Knowledge-sharing posts 
+  </a>
+   
+  <ul>
+          
+            
+<li
+  data-nav-id="/3_blogsposted/3.1_blog1/"
+  title="HIGH AVAILABILITY AND FAULT TOLERANCE ON AWS"
+  class="dd-item 
+        
+        
+        
+        "
+>
+  <a href="../../3_blogsposted/3.1_blog1/index.html">
+    <b>3.1.</b> HA and fault tolerance 
+  </a>
+   
+</li>
+    
+            
+<li
+  data-nav-id="/3_blogsposted/3.2_blog2/"
+  title="WHY BACKUP STILL MATTERS WHEN AWS DATA IS REPLICATED"
+  class="dd-item 
+        
+        
+        
+        "
+>
+  <a href="../../3_blogsposted/3.2_blog2/index.html">
+    <b>3.2.</b> Replication and backup 
+  </a>
+   
+</li>
+    
+            
+<li
+  data-nav-id="/3_blogsposted/3.3_blog3/"
+  title="SECURITY GROUPS AND NETWORK ACLS IN AN AMAZON VPC"
+  class="dd-item 
+        
+        
+        
+        "
+>
+  <a href="../../3_blogsposted/3.3_blog3/index.html">
+    <b>3.3.</b> Security groups and network ACLs 
+  </a>
+   
+</li>
+     
+  </ul>
+  
+</li>
+           
+<li
+  data-nav-id="/4_eventparticipated/"
+  title="Events participated"
+  class="dd-item 
+        
+        
+        
+        "
+>
+  <a href="../../4_eventparticipated/index.html">
+    <b>4.</b> Events participated 
+  </a>
+   
+  <ul>
+          
+            
+<li
+  data-nav-id="/4_eventparticipated/4.1_event1/"
+  title="The Thinking Behind Building the Bot"
+  class="dd-item 
+        
+        
+        
+        "
+>
+  <a href="../../4_eventparticipated/4.1_event1/index.html">
+    <b>4.1.</b> AI agent talkshow 
+  </a>
+   
+</li>
+    
+            
+<li
+  data-nav-id="/4_eventparticipated/4.2_event2/"
+  title="AWS Cloud and AI Day Hanoi 2026"
+  class="dd-item 
+        
+        
+        
+        "
+>
+  <a href="../../4_eventparticipated/4.2_event2/index.html">
+    <b>4.2.</b> AWS Cloud and AI Day 
+  </a>
+   
+</li>
+    
+            
+<li
+  data-nav-id="/4_eventparticipated/4.3_event3/"
+  title="Fireside Chat with Dr. Werner Vogels"
+  class="dd-item 
+        
+        
+        
+        "
+>
+  <a href="../../4_eventparticipated/4.3_event3/index.html">
+    <b>4.3.</b> Fireside Chat 
+  </a>
+   
+</li>
+     
+  </ul>
+  
+</li>
+           
+<li
+  data-nav-id="/5_workshop/"
+  title="Workshop"
+  class="dd-item 
+        
+        
+        
+        "
+>
+  <a href="../../5_workshop/index.html">
+    <b>5.</b> Workshop 
+  </a>
+   
+  <ul>
+          
+            
+<li
+  data-nav-id="/5_workshop/5.1_overview/"
+  title="Introduction"
+  class="dd-item 
+        
+        
+        
+        "
+>
+  <a href="../../5_workshop/5.1_overview/index.html">
+    <b>5.1.</b> Introduction 
+  </a>
+   
+</li>
+    
+            
+<li
+  data-nav-id="/5_workshop/5.2_prerequisites/"
+  title="Prerequisites"
+  class="dd-item 
+        
+        
+        
+        "
+>
+  <a href="../../5_workshop/5.2_prerequisites/index.html">
+    <b>5.2.</b> Prerequisites 
+  </a>
+   
+</li>
+    
+            
+<li
+  data-nav-id="/5_workshop/5.3_architecture/"
+  title="Architecture"
+  class="dd-item 
+        
+        
+        
+        "
+>
+  <a href="../../5_workshop/5.3_architecture/index.html">
+    <b>5.3.</b> Architecture 
+  </a>
+   
+</li>
+    
+            
+<li
+  data-nav-id="/5_workshop/5.4_deployment/"
+  title="Deploying the sample"
+  class="dd-item 
+        
+        
+        
+        "
+>
+  <a href="../../5_workshop/5.4_deployment/index.html">
+    <b>5.4.</b> Deploying the sample 
+  </a>
+   
+</li>
+    
+            
+<li
+  data-nav-id="/5_workshop/5.5_validation/"
+  title="Validation"
+  class="dd-item 
+        
+        
+        
+        "
+>
+  <a href="../../5_workshop/5.5_validation/index.html">
+    <b>5.5.</b> Validation 
+  </a>
+   
+</li>
+    
+            
+<li
+  data-nav-id="/5_workshop/5.6_cleanup/"
+  title="Clean up"
+  class="dd-item 
+        
+        
+        
+        "
+>
+  <a href="../../5_workshop/5.6_cleanup/index.html">
+    <b>5.6.</b> Clean up 
+  </a>
+   
+</li>
+    
+            
+<li
+  data-nav-id="/5_workshop/5.7_demo/"
+  title="Cloud Library demo"
+  class="dd-item 
+        
+        
+        
+        "
+>
+  <a href="../../5_workshop/5.7_demo/index.html">
+    <b>5.7.</b> Cloud Library demo 
+  </a>
+   
+</li>
+     
+  </ul>
+  
+</li>
+           
+<li
+  data-nav-id="/6_self_evaluation/"
+  title="Self-evaluation"
+  class="dd-item 
+        
+        
+        
+        "
+>
+  <a href="../../6_self_evaluation/index.html">
+    <b>6.</b> Self-evaluation 
+  </a>
+   
+</li>
+           
+<li
+  data-nav-id="/7_feedback/"
+  title="Sharing and feedback"
+  class="dd-item 
+        
+        
+        
+        "
+>
+  <a href="../../7_feedback/index.html">
+    <b>7.</b> Sharing and feedback 
+  </a>
+   
+</li>
+    
+    </ul>
+
+     
+    <section id="shortcuts">
+      <h3>
+        More
+      </h3>
+      <ul>
+        
+        <li>
+          <a class="padding" href="https://awsstudygroup.com/"
+            >AWS Study Group</a
+          >
+        </li>
+        
+      </ul>
+    </section>
+     
+    <section id="prefooter">
+      <hr />
+      <ul>
+        
+        <li>
+          <a class="padding">
+            <i class="fas fa-language fa-fw"></i>
+            <div class="select-style">
+              <select aria-label="Language" id="select-language" onchange="location = this.value;">
+                       
+                <option
+                  id="en"
+                  value="index.html"
+                  selected
+                >
+                  English
+                </option>
+                            
+                <option
+                  id="vi"
+                  value="../../vi/1_worklog/1.5_week5/index.html"
+                >
+                  Tiếng Việt
+                </option>
+                   
+              </select>
+              <svg
+                version="1.1"
+                id="Capa_1"
+                xmlns="http://www.w3.org/2000/svg"
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+                x="0px"
+                y="0px"
+                width="255px"
+                height="255px"
+                viewBox="0 0 255 255"
+                style="enable-background: new 0 0 255 255"
+                xml:space="preserve"
+              >
+                <g>
+                  <g id="arrow-drop-down">
+                    <polygon points="0,63.75 127.5,191.25 255,63.75 		" />
+                  </g>
+                </g>
+              </svg>
+            </div>
+          </a>
+        </li>
+         
+      </ul>
+    </section>
+    
+    <section id="footer"><p class="workshop-date">
+  Worklog through 27 Nov 2026
+</p>
+</section>
+  </div>
+</nav>
+
+
+
+
+        <section id="body">
+        <div id="overlay"></div>
+        <div class="padding highlightable">
+              
+              <div>
+                <div id="top-bar">
+                
+                
+                <div id="breadcrumbs" itemscope="" itemtype="http://data-vocabulary.org/Breadcrumb">
+                    <span id="sidebar-toggle-span">
+                        <a href="#" aria-label="Open navigation" id="sidebar-toggle" data-sidebar-toggle="">
+                          <i class="fas fa-bars"></i>
+                        </a>
+                    </span>
+                  
+                  <span id="toc-menu"><i class="fas fa-list-alt"></i></span>
+                  
+                  <span class="links">
+                 
+                 
+                    
+          
+          
+            
+            
+          
+          
+            
+            
+          
+          
+            <a href='../../index.html'>Internship report</a> > <a href='../index.html'>Worklog</a> > Week 5 · Loan notifications and reading history
+          
+        
+          
+        
+          
+        
+                 
+                  </span>
+                </div>
+                
+                    <div class="progress">
+  <div class="wrapper"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#work-and-results">work and results</a></li>
+    <li><a href="#takeaway">takeaway</a></li>
+    <li><a href="#evidence">evidence</a></li>
+  </ul>
+</nav></div>
+</div>
+
+                
+              </div>
+            </div>
+            
+        <div id="head-tags">
+        
+        </div>
+        
+        <div id="body-inner">
+          
+            <h1>
+              
+              Week 5 · Loan notifications and reading history
+            </h1>
+          
+
+        
+
+
+
+	<p>19–23 Oct 2026</p>
+<h2 id="work-and-results">work and results</h2>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: left">Activity or date</th>
+          <th style="text-align: left">What I reviewed or did</th>
+          <th style="text-align: left">Outcome</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: left">Overview</td>
+          <td style="text-align: left">I reviewed the homepage, loan records, reading history and notifications together to understand where a loan action starts.</td>
+          <td style="text-align: left">The notification ID is used to mark it as read. The request ID points to the correct loan.</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">21 Oct</td>
+          <td style="text-align: left">I updated the notification flow and reviewed how Explore suggests available books.</td>
+          <td style="text-align: left">When marking a notification fails, the dialog stays available and shows the error.</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">Handover</td>
+          <td style="text-align: left">I recorded the expected outcomes for the read status and the loan record opened by the UI.</td>
+          <td style="text-align: left">These outcomes can be checked again against the API during integration.</td>
+      </tr>
+  </tbody>
+</table>
+<h2 id="takeaway">takeaway</h2>
+<p>The interface keeps the user informed when part of the flow fails.</p>
+<h2 id="evidence">evidence</h2>
+<figure class="workshop-figure">
+  <img src="../../images/worklog/tuan_5_thong_bao_muon_sach.png" alt="Opening the loan request from a notification" loading="lazy">
+  <figcaption>Opening the loan request from a notification</figcaption>
+</figure>
+
+<figure class="workshop-figure">
+  <img src="../../images/worklog/tuan_5_goi_y_sach_trang_kham_pha.png" alt="Book recommendations in Explore" loading="lazy">
+  <figcaption>Book recommendations in Explore</figcaption>
+</figure>
+
+
+
+
+
+
+<footer class=" footline" >
+	
+</footer>
+
+        
+        </div> 
+        
+
+      </div>
+
+    <div id="navigation">
+        
+        
+        
+        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+        
+        
+
+
+	 
+	 
+		
+			<a class="nav nav-prev" href="../1.4_week4/index.html" title="Week 4 · Book discovery and the carousel"> <i class="fa fa-chevron-left"></i></a>
+		
+		
+			<a class="nav nav-next" href="../1.6_week6/index.html" title="Week 6 · Draft saving and Management filters" style="margin-right: 0px;"><i class="fa fa-chevron-right"></i></a>
+		
+	
+    </div>
+
+    </section>
+    
+    <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
+      <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
+    </div>
+    <script src="../../js/clipboard.min.js"></script>
+    <script src="../../js/perfect_scrollbar.min.js"></script>
+    <script src="../../js/perfect_scrollbar.jquery.min.js"></script>
+    <script src="../../js/jquery.sticky.js"></script>
+    <script src="../../js/featherlight.min.js"></script>
+    <script src="../../js/highlight.pack.js"></script>
+    <script>hljs.initHighlightingOnLoad();</script>
+    <script src="../../js/modernizr.custom_3.6.0.js"></script>
+    <script src="../../js/learn.js"></script>
+    <script src="../../js/hugo_learn.js"></script>
+
+    <link href="../../mermaid/mermaid.css" rel="stylesheet" />
+    <script src="../../mermaid/mermaid.js"></script>
+    <script>
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+    <script src="../../js/workshop_search.js" defer></script>
+
+  </body>
+</html>

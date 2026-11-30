@@ -1,0 +1,3 @@
+{{- $destination := .Page.Site.GetPage (.Get "ref") -}}
+{{- if not $destination -}}{{ errorf "Missing section %s" (.Get "ref") }}{{- end -}}
+<a href="{{ $destination.RelPermalink }}{{ with .Get "anchor" }}#{{ . }}{{ end }}">{{ .Get "text" }}</a>

@@ -1,0 +1,12 @@
+<div class="searchbox workshop-search">
+  <label for="workshop-query"><i class="fas fa-search" aria-hidden="true"></i></label>
+  <input id="workshop-query" type="search" aria-label="{{ T "Search-placeholder" }}"
+         placeholder="{{ T "Search-placeholder" }}" autocomplete="off" aria-controls="workshop-results">
+  <div class="workshop-results" id="workshop-results" hidden
+       data-empty="{{ if eq .Lang "vi" }}Không tìm thấy trang{{ else }}No matching pages{{ end }}"></div>
+</div>
+<template id="workshop-index">
+  {{ range .Site.Pages.ByWeight -}}
+    <a href="{{ .RelPermalink }}" data-terms="{{ .Params.searchTerms }}">{{ .LinkTitle }}</a>
+  {{- end }}
+</template>

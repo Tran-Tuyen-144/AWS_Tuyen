@@ -1,0 +1,5 @@
+PASS S3 blocks all four public access settings
+PASS S3 object ownership is bucket-owner enforced
+PASS CloudFront uses the regional S3 endpoint and signs requests with OAC
+PASS CloudFront uses index.html and redirects HTTP to HTTPS
+PASS bucket policy grants object reads to this CloudFront distribution

@@ -1,0 +1,5 @@
+<div class="workshop-languages">
+{{ range .Page.AllTranslations }}
+  <a href="{{ .RelPermalink }}" hreflang="{{ .Lang }}"{{ if eq .Lang $.Page.Lang }} aria-current="page"{{ end }}>{{ .Language.LanguageName }}</a>
+{{ end }}
+</div>

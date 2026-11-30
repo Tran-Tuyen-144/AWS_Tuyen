@@ -1,0 +1,28 @@
+baseURL = "http://localhost:1313/"
+defaultContentLanguage = "en"
+theme = "hugo_theme_learn"
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  themeVariant = "workshop"
+  author = "Trần Mộng Tuyền"
+  disableAssetsBusting = true
+  custom_css = ["css/workshop_personal.css"]
+
+[languages.en]
+  title = "Internship Report"
+  languageName = "English"
+  weight = 1
+[languages.vi]
+  title = "Báo cáo thực tập"
+  languageName = "Tiếng Việt"
+  weight = 2
+
+[[languages.en.menu.shortcuts]]
+  name = "AWS Study Group"
+  url = "https://awsstudygroup.com/"
+  weight = 1
+[[languages.vi.menu.shortcuts]]
+  name = "Cộng đồng AWS Study Group"
+  url = "https://www.facebook.com/groups/awsstudygroupfcj"
+  weight = 1

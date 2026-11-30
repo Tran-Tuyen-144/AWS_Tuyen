@@ -1,0 +1,7 @@
+ZIP SHA-256: d9750779e0957c275781c2b25dacdbf49013f26f7e81dd336427d82aaee13733
+PASS restore: index.html
+PASS restore: assets/style.css
+PASS / -> HTTP 200 (text/html)
+PASS /assets/style.css -> HTTP 200 (text/css)
+PASS /missing.css -> HTTP 404 (text/html)
+PASS lab complete

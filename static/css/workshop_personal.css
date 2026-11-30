@@ -1,0 +1,44 @@
+#body h1,
+#body h2,
+#body h3 {
+  text-transform: none;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+#body h1 { line-height: 1.13; }
+#body h2 { margin-top: 1.55rem; line-height: 1.25; }
+#body table { margin-bottom: 1.5rem; }
+#body th { text-align: left; }
+#body td, #body th { overflow-wrap: anywhere; }
+#body .workshop-figure { margin: 1.35rem 0; }
+#body .workshop-figure img { display: block; width: auto; max-width: 100%; max-height: 640px; margin: 0; }
+#body .workshop-figure.profile img { width: 170px; border-radius: 8px; }
+#body .workshop-figure figcaption { margin-top: .55rem; color: #555e6e; font-size: .94rem; }
+#body .workshop-video { display: block; width: min(100%, 900px); background: #171c23; }
+#body .workshop-languages { display:flex; flex-wrap:wrap; gap:.75rem; margin:0 0 1.4rem; }
+#body .workshop-languages a { border:1px solid #d0d7e2; border-radius:5px; padding:.25rem .65rem; }
+#body .workshop-languages a[aria-current] { background:#ecf2f8; color:#132947; }
+#body .workshop-page-list span { display:block; margin-bottom:.45rem; color:#555e6e; }
+.workshop-date { color: #eec58b; }
+#sidebar .workshop-search { position:relative; }
+#sidebar .workshop-results { position:absolute; z-index:12; top:100%; left:-1px; right:-1px;
+  border:1px solid #c6ced8; background:white; box-shadow:0 4px 12px #15233125; }
+#sidebar .workshop-results a, #sidebar .workshop-results span {
+  display:block; color:#202838; padding:.5rem .7rem; line-height:1.35; text-align:left;
+}
+#sidebar .workshop-results a:hover, #sidebar .workshop-results a:focus { background:#eaf0f7; color:#112342; }
+#sidebar .workshop-results span { position:static; }
+#body h2, #body h3, #body h4 { color: #536c89 !important; }
+#body a { color: #265f9e; }
+#body a:hover { color: #193d69; }
+#body a:focus-visible, #sidebar a:focus-visible, #sidebar input:focus-visible, #sidebar select:focus-visible {
+  outline: 2px solid #bc6807;
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  #body h1 { font-size: 2.15rem; }
+  #body h2 { font-size: 1.5rem; }
+  #body .padding { padding-left: 1.15rem; padding-right: 1.15rem; }
+  #body th, #body td { padding: .5rem; font-size: .875rem; }
+  #body .workshop-figure img { max-height: none; }
+}

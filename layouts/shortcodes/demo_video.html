@@ -1,0 +1,7 @@
+<figure class="workshop-figure">
+  <video class="workshop-video" controls playsinline preload="metadata"
+         aria-label="{{ .Get "label" }}" poster="{{ "images/group_demo_poster.jpg" | relURL }}">
+    <source src="{{ "videos/VideoDemoCloudLibrary.mp4" | relURL }}" type="video/mp4">
+  </video>
+  <figcaption><a href="{{ "videos/VideoDemoCloudLibrary.mp4" | relURL }}" download>{{ .Get "download" }}</a></figcaption>
+</figure>
