@@ -1,5 +1,9 @@
 # Workshop cá nhân · Trần Mộng Tuyền
 link: https://tran-tuyen-144.github.io/AWS_Tuyen/vi/ 
+## mở báo cáo từ bản tải trên GitHub
+
+Giải nén kho mã rồi mở `WORKSHOP.html`. Tệp này mở bản tiếng Việt đã được đóng gói trong `docs/`. Có thể mở `docs/index.html` để đọc bản tiếng Anh.
+
 ## cây thư mục
 
 ```text
@@ -25,6 +29,7 @@ AWS_Tuyen/
 │   └── videos/
 ├── themes/hugo_theme_learn/
 ├── scripts/
-└── public/
+├── docs/  # bản xuất bản đã đóng gói
+└── public/ # bản dựng khi chạy Hugo cục bộ
 ```
 
