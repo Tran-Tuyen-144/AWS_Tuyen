@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="aws-thumbnail" name="Kiến trúc AWS">
+    <mxGraphModel grid="1" gridSize="10" guides="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="816" pageHeight="665" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="AWS" value="AWS" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F4F4F4;strokeColor=#D1D1D1;align=left;verticalAlign=top;spacingLeft=18;spacingTop=12;fontFamily=Arial;fontSize=15;fontStyle=1;container=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="36" y="254" width="734" height="390" />
+        </mxCell>
+        <mxCell id="Pages" value="GitHub Pages · Website project" style="rounded=1;arcSize=22;whiteSpace=wrap;html=1;fillColor=#EFE5FE;strokeColor=#CBB3E9;fontFamily=Arial;fontColor=#6B3AB4;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="233" y="26" width="338" height="62" />
+        </mxCell>
+        <mxCell id="Browser" value="Trình duyệt người dùng" style="rounded=1;arcSize=22;whiteSpace=wrap;html=1;fillColor=#EFE5FE;strokeColor=#CBB3E9;fontFamily=Arial;fontColor=#6B3AB4;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="233" y="146" width="338" height="62" />
+        </mxCell>
+        <mxCell id="API" value="Amazon API Gateway · HTTP API" style="rounded=1;arcSize=22;whiteSpace=wrap;html=1;fillColor=#EFE5FE;strokeColor=#CBB3E9;fontFamily=Arial;fontColor=#6B3AB4;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="233" y="290" width="338" height="62" />
+        </mxCell>
+        <mxCell id="Lambda" value="AWS Lambda · Python và Pillow" style="rounded=1;arcSize=22;whiteSpace=wrap;html=1;fillColor=#EFE5FE;strokeColor=#CBB3E9;fontFamily=Arial;fontColor=#6B3AB4;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="233" y="415" width="338" height="62" />
+        </mxCell>
+        <mxCell id="S3" value="Amazon S3 · Bucket riêng tư" style="rounded=1;arcSize=22;whiteSpace=wrap;html=1;fillColor=#EFE5FE;strokeColor=#CBB3E9;fontFamily=Arial;fontColor=#6B3AB4;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="564" width="316" height="58" />
+        </mxCell>
+        <mxCell id="CW" value="Amazon CloudWatch · Log và cảnh báo lỗi" style="rounded=1;arcSize=22;whiteSpace=wrap;html=1;fillColor=#EFE5FE;strokeColor=#CBB3E9;fontFamily=Arial;fontColor=#6B3AB4;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="425" y="564" width="320" height="58" />
+        </mxCell>
+        <mxCell id="e1" value="Tải giao diện" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#7C7885;strokeWidth=2;fontFamily=Arial;fontSize=13;fontColor=#654098;labelBackgroundColor=#FAF6FF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="Pages" target="Browser" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="50" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" value="Chuyển ảnh đã tải lên" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#7C7885;strokeWidth=2;fontFamily=Arial;fontSize=13;fontColor=#654098;labelBackgroundColor=#FAF6FF;exitX=0.28;exitY=1;entryX=0.28;entryY=0;" edge="1" source="API" target="Lambda" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="-76" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" value="Trả JPEG thu nhỏ" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#7C7885;strokeWidth=2;fontFamily=Arial;fontSize=13;fontColor=#654098;labelBackgroundColor=#FAF6FF;exitX=0.72;exitY=0;entryX=0.72;entryY=1;" edge="1" source="Lambda" target="API" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="65" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="Lưu ảnh gốc và ảnh thu nhỏ" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#7C7885;strokeWidth=2;fontFamily=Arial;fontSize=13;fontColor=#654098;labelBackgroundColor=#FAF6FF;exitX=0.24;exitY=1;entryX=0.5;entryY=0;" edge="1" source="Lambda" target="S3" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="1" y="-12" />
+            <Array as="points">
+              <mxPoint x="314" y="525" />
+              <mxPoint x="218" y="525" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="Ghi log xử lý" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#7C7885;strokeWidth=2;fontFamily=Arial;fontSize=13;fontColor=#654098;labelBackgroundColor=#FAF6FF;exitX=0.76;exitY=1;entryX=0.5;entryY=0;" edge="1" source="Lambda" target="CW" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-12" />
+            <Array as="points">
+              <mxPoint x="490" y="525" />
+              <mxPoint x="585" y="525" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="POST /thumbnail · JPG hoặc PNG" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#7C7885;strokeWidth=2;fontFamily=Arial;fontSize=13;fontColor=#654098;labelBackgroundColor=#FAF6FF;exitX=0.28;exitY=1;entryX=0.28;entryY=0;" edge="1" source="Browser" target="API" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="-114" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="Trả ảnh JPEG để xem và tải xuống" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#7C7885;strokeWidth=2;fontFamily=Arial;fontSize=13;fontColor=#654098;labelBackgroundColor=#FAF6FF;exitX=0.72;exitY=0;entryX=0.72;entryY=1;" edge="1" source="API" target="Browser" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="119" y="0" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

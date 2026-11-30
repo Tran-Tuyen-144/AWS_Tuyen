@@ -6,7 +6,7 @@
     <meta name="generator" content="Hugo 0.134.3">
     <meta
   name="description"
-  content="Website tĩnh qua CloudFront với bucket S3 riêng tư."
+  content="Đề xuất bài lab tạo ảnh thu nhỏ trên AWS."
 />
 <meta name="author" content="Trần Mộng Tuyền" />
 
@@ -677,10 +677,14 @@
                     <div class="progress">
   <div class="wrapper"><nav id="TableOfContents">
   <ul>
-    <li><a href="#bài-toán">bài toán</a></li>
-    <li><a href="#phạm-vi-và-sản-phẩm">phạm vi và sản phẩm</a></li>
-    <li><a href="#các-mốc-thực-hiện">các mốc thực hiện</a></li>
-    <li><a href="#chi-phí-và-tiêu-chí-nghiệm-thu">chi phí và tiêu chí nghiệm thu</a></li>
+    <li><a href="#1-tóm-tắt-đề-xuất">1. tóm tắt đề xuất</a></li>
+    <li><a href="#2-bài-toán-mục-tiêu-và-phạm-vi">2. bài toán, mục tiêu và phạm vi</a></li>
+    <li><a href="#3-kiến-trúc-đề-xuất">3. kiến trúc đề xuất</a></li>
+    <li><a href="#4-kế-hoạch-triển-khai-kỹ-thuật">4. kế hoạch triển khai kỹ thuật</a></li>
+    <li><a href="#5-lộ-trình-dự-kiến">5. lộ trình dự kiến</a></li>
+    <li><a href="#6-dự-toán-chi-phí">6. dự toán chi phí</a></li>
+    <li><a href="#7-rủi-ro-và-hướng-xử-lý">7. rủi ro và hướng xử lý</a></li>
+    <li><a href="#8-kết-quả-kỳ-vọng">8. kết quả kỳ vọng</a></li>
   </ul>
 </nav></div>
 </div>
@@ -705,47 +709,194 @@
 
 
 
-	<h2 id="bài-toán">bài toán</h2>
-<p>Khi phát hành một website tĩnh, trang chủ và các tệp giao diện đều phải tải đúng. Em chọn kiểm tra gói trên máy trước, sau đó chuẩn bị phương án cho người dùng truy cập bằng HTTPS qua CloudFront, với các tệp nằm trong bucket S3 riêng tư.</p>
-<h2 id="phạm-vi-và-sản-phẩm">phạm vi và sản phẩm</h2>
+	<h2 id="1-tóm-tắt-đề-xuất">1. tóm tắt đề xuất</h2>
+<p>Đề tài <strong>Tạo ảnh thu nhỏ trên AWS</strong> dự kiến xây dựng một quy trình xử lý ảnh theo yêu cầu. Bài lab nhận ảnh JPG hoặc PNG, trả về ảnh JPEG có cạnh dài tối đa 320 px và lưu hai bản vào Amazon S3 riêng tư. Mục tiêu là tìm hiểu cách nối API Gateway, Lambda, S3 và CloudWatch trong một bài thực hành có thể lặp lại.</p>
+<h2 id="2-bài-toán-mục-tiêu-và-phạm-vi">2. bài toán, mục tiêu và phạm vi</h2>
+<p>Trang hiển thị danh sách ảnh cần bản xem trước nhẹ để giảm dữ liệu tải về. Nếu người quản lý phải tự đổi kích thước từng tệp, thao tác dễ lặp lại và kích thước đầu ra không đồng nhất. Giải pháp dự kiến là gửi mỗi ảnh đến một API để tạo thumbnail tự động.</p>
 <table>
   <thead>
       <tr>
           <th style="text-align: left">Hạng mục</th>
-          <th style="text-align: left">Sản phẩm</th>
+          <th style="text-align: left">Phạm vi dự kiến</th>
       </tr>
   </thead>
   <tbody>
       <tr>
-          <td style="text-align: left">Website mẫu</td>
-          <td style="text-align: left">Một trang HTML, một tệp CSS và đường dẫn tương đối giữa hai tệp</td>
+          <td style="text-align: left">Đối tượng sử dụng</td>
+          <td style="text-align: left">Sinh viên thực hành AWS và người cần tạo ảnh xem trước cho trang có danh sách ảnh.</td>
       </tr>
       <tr>
-          <td style="text-align: left">Kiểm tra cục bộ</td>
-          <td style="text-align: left">Nén, giải nén và thử trang chủ, CSS và đường dẫn thiếu tệp qua HTTP</td>
+          <td style="text-align: left">Dữ liệu đầu vào</td>
+          <td style="text-align: left">JPG hoặc PNG tĩnh tối đa 2 MiB và 16 triệu pixel. Dùng ảnh mẫu cho bài lab.</td>
       </tr>
       <tr>
-          <td style="text-align: left">Hạ tầng AWS dự kiến</td>
-          <td style="text-align: left">S3 REST origin riêng tư, CloudFront và Origin Access Control</td>
+          <td style="text-align: left">Kết quả</td>
+          <td style="text-align: left">JPEG giữ tỷ lệ gốc, cạnh dài tối đa 320 px, ảnh nhỏ giữ nguyên kích thước.</td>
       </tr>
       <tr>
-          <td style="text-align: left">Bàn giao</td>
-          <td style="text-align: left">Mã mẫu, CloudFormation, sơ đồ có thể chỉnh sửa và các phép thử</td>
+          <td style="text-align: left">Phạm vi kiểm thử</td>
+          <td style="text-align: left">Gọi API bằng CloudShell, đối chiếu kích thước JPEG, object trên S3 và nhật ký CloudWatch.</td>
       </tr>
   </tbody>
 </table>
-<h2 id="các-mốc-thực-hiện">các mốc thực hiện</h2>
-<ol>
-<li>Xác định trình duyệt cần tải những tệp nào để hiển thị trang mẫu.</li>
-<li>Chạy thử trên máy và lưu mã HTTP của từng đường dẫn.</li>
-<li>Đọc sơ đồ và kiểm tra bucket policy chỉ cấp quyền đọc cho distribution đã khai báo.</li>
-<li>Khi có tài khoản và quyền phù hợp, triển khai bài mẫu, ghi lại phản hồi thực tế và dọn tài nguyên sau khi kiểm thử.</li>
-</ol>
-<h2 id="chi-phí-và-tiêu-chí-nghiệm-thu">chi phí và tiêu chí nghiệm thu</h2>
-<p>Chi phí khi triển khai phụ thuộc lượt yêu cầu, dung lượng lưu trữ và lưu lượng qua CloudFront. Phần chạy cục bộ dùng Python và các tệp tĩnh. Trên AWS, ba tiêu chí là mở được trang chủ qua HTTPS, tải CSS riêng thành công và nhận phản hồi từ chối khi truy cập ẩn danh vào một tệp có sẵn qua URL S3. Ngày 29/11/2026, em thực hiện cả ba phép thử ở Sydney. Kết quả lần lượt là HTTP 200, 200 và 403. <a href="../5_workshop/5.5_validation/index.html">Xem minh chứng kiểm thử</a>
-.</p>
-<a href="../5_workshop/index.html">Mở hướng dẫn và mã bài mẫu</a>
+<h2 id="3-kiến-trúc-đề-xuất">3. kiến trúc đề xuất</h2>
+<figure class="workshop-figure">
+  <img src="../../images/thumbnail_proposal/architecture.png?featherlight=false" alt="Luồng đề xuất qua API Gateway, Lambda, S3 và CloudWatch. Giao diện GitHub Pages là phương án cho giai đoạn sau." loading="lazy">
+  <figcaption>Sơ đồ kiến trúc dự kiến. Giai đoạn thực hành dùng CloudShell để gửi ảnh trực tiếp tới API. Giao diện tĩnh có thể được bổ sung ở giai đoạn sau.</figcaption>
+</figure>
 
+<a href="../../images/thumbnail_proposal/architecture.drawio" download>Tải sơ đồ draw.io để chỉnh sửa</a>
+
+<ol>
+<li>Máy khách gửi ảnh qua HTTPS đến <code>POST /thumbnail</code> trên API Gateway.</li>
+<li>Lambda kiểm tra tệp rồi dùng Pillow để chỉnh hướng ảnh, giữ tỷ lệ và tạo JPEG.</li>
+<li>Lambda lưu dữ liệu vào hai tiền tố <code>originals/</code> và <code>thumbnails/</code> trong S3, ghi kết quả xử lý vào CloudWatch và trả JPEG về máy khách qua API Gateway.</li>
+</ol>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: left">Thành phần</th>
+          <th style="text-align: left">Lý do lựa chọn</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: left">Amazon API Gateway HTTP API</td>
+          <td style="text-align: left">Cung cấp một endpoint HTTPS cho bài lab, chuyển yêu cầu đến Lambda và cho phép giới hạn tốc độ.</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">AWS Lambda</td>
+          <td style="text-align: left">Bài lab có tải nhỏ, không đều. Hàm chỉ chạy khi có yêu cầu và có thể dùng Python với Pillow để xử lý ảnh.</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">Amazon S3</td>
+          <td style="text-align: left">Phù hợp lưu tệp gốc và kết quả. Có thể tách nhóm tệp theo tiền tố, chặn truy cập công khai và đặt Lifecycle.</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">Amazon CloudWatch</td>
+          <td style="text-align: left">Dùng log để đối chiếu từng lần xử lý và dùng metric <code>Lambda Errors</code> để theo dõi lỗi thực thi.</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">AWS IAM và AWS CloudFormation</td>
+          <td style="text-align: left">IAM giới hạn quyền ghi của Lambda. CloudFormation giúp tạo lại hạ tầng với cùng cấu hình và dọn tài nguyên theo stack.</td>
+      </tr>
+  </tbody>
+</table>
+<p>Thiết kế dự kiến chặn truy cập công khai vào S3, cấp quyền ghi theo tiền tố cho Lambda và giới hạn kích thước ảnh. Dùng CloudFormation để lặp lại môi trường, CloudWatch để theo dõi lỗi và Lifecycle để giảm lượng dữ liệu lưu lâu. Các lựa chọn này gắn với bảo mật, vận hành và tối ưu chi phí trong AWS Well-Architected.</p>
+<h2 id="4-kế-hoạch-triển-khai-kỹ-thuật">4. kế hoạch triển khai kỹ thuật</h2>
+<ol>
+<li>Chuẩn bị ảnh ngang, ảnh dọc và một tệp văn bản để thử lỗi. Dùng <code>us-east-1</code> để thống nhất cấu hình lab và dự toán.</li>
+<li>Đóng gói mã xử lý ảnh trên CloudShell. Dùng AWS Console để tạo stack CloudFormation và lấy endpoint từ tab <strong>Outputs</strong>.</li>
+<li>Gửi các tệp thử qua API. Mở Amazon S3 để đối chiếu object, rồi mở CloudWatch để xem log, số lần gọi và trạng thái alarm.</li>
+<li>Ghi kết quả thu được, xuất bản dự toán từ AWS Pricing Calculator và dọn tài nguyên khi kết thúc lab.</li>
+</ol>
+<h2 id="5-lộ-trình-dự-kiến">5. lộ trình dự kiến</h2>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: left">Buổi</th>
+          <th style="text-align: left">Công việc</th>
+          <th style="text-align: left">Đầu ra dự kiến</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: left">1</td>
+          <td style="text-align: left">Chốt phạm vi, sơ đồ và các ca kiểm thử.</td>
+          <td style="text-align: left">Bản đề xuất và sơ đồ có thể chỉnh sửa.</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">2</td>
+          <td style="text-align: left">Chuẩn bị mã và triển khai hạ tầng.</td>
+          <td style="text-align: left">Stack tạo thành công và có endpoint để kiểm thử.</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">3</td>
+          <td style="text-align: left">Thử đầu vào hợp lệ và không hợp lệ.</td>
+          <td style="text-align: left">Bảng mã HTTP, kích thước JPEG, kết quả kiểm tra S3 và CloudWatch.</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">4</td>
+          <td style="text-align: left">Hoàn thiện dự toán, ghi lại kết quả và dọn tài nguyên.</td>
+          <td style="text-align: left">Dự toán đã lưu, tài liệu thao tác và trạng thái dọn stack.</td>
+      </tr>
+  </tbody>
+</table>
+<h2 id="6-dự-toán-chi-phí">6. dự toán chi phí</h2>
+<p>Kịch bản tham khảo tại <strong>N. Virginia (<code>us-east-1</code>)</strong> gồm 1.000 ảnh/tháng, khoảng 500 KB/ảnh gốc và 50 KB/ảnh kết quả. Dự tính tối đa 2.000 lượt HTTP tính phí khi tính cả preflight cho phương án web. Giả định Lambda x86_64 chạy trung bình 300 ms với 512 MB bộ nhớ.</p>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: left">Dịch vụ</th>
+          <th style="text-align: left">Thông số dự kiến</th>
+          <th style="text-align: right">USD/tháng tham khảo</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: left">API Gateway HTTP API</td>
+          <td style="text-align: left">2.000 lượt tính phí và 0,05 GB dữ liệu trả về.</td>
+          <td style="text-align: right">0,0065</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">Lambda</td>
+          <td style="text-align: left">1.000 lần gọi, 512 MB, 300 ms/lần.</td>
+          <td style="text-align: right">0,0027</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">S3 Standard</td>
+          <td style="text-align: left">2.000 lượt ghi và trung bình 0,03 GB lưu trữ.</td>
+          <td style="text-align: right">0,0107</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">CloudWatch</td>
+          <td style="text-align: left">0,01 GB log đưa vào, 0,003 GB lưu trữ và một alarm tiêu chuẩn.</td>
+          <td style="text-align: right">0,1051</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><strong>Tổng trước ưu đãi và thuế</strong></td>
+          <td style="text-align: left"></td>
+          <td style="text-align: right"><strong>Khoảng 0,125</strong></td>
+      </tr>
+  </tbody>
+</table>
+<p>Bảng dùng đơn giá công bố và các giả định ở trên. Link dự toán đã lưu sẽ bổ sung sau khi nhập thông số vào <a href="https://calculator.aws/#/addService">AWS Pricing Calculator</a>. Tham khảo đơn giá tại <a href="https://aws.amazon.com/api-gateway/pricing/">API Gateway</a>, <a href="https://aws.amazon.com/lambda/pricing/">Lambda</a>, <a href="https://aws.amazon.com/s3/pricing/">S3</a> và <a href="https://aws.amazon.com/cloudwatch/pricing/">CloudWatch</a>.</p>
+<p>Ảnh thử dự kiến tự hết hạn sau một ngày, log giữ bảy ngày. Sau khi thu đủ minh chứng, làm rỗng bucket ảnh, xóa stack và xóa bucket gói triển khai của bài lab.</p>
+<h2 id="7-rủi-ro-và-hướng-xử-lý">7. rủi ro và hướng xử lý</h2>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: left">Rủi ro</th>
+          <th style="text-align: left">Hướng xử lý dự kiến</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: left">Ảnh lỗi hoặc vượt giới hạn</td>
+          <td style="text-align: left">Kiểm tra nội dung, số pixel và dung lượng trước khi xử lý. Trả phản hồi HTTP phù hợp.</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">Quyền IAM chưa đủ khi tạo stack</td>
+          <td style="text-align: left">Kiểm tra quyền của tài khoản thực hành và xem sự kiện lỗi đầu tiên trong CloudFormation.</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">Ảnh bị đọc trực tiếp từ S3</td>
+          <td style="text-align: left">Bật Block Public Access và giới hạn quyền truy cập theo vai trò.</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">Phát sinh chi phí ngoài kế hoạch</td>
+          <td style="text-align: left">Giới hạn tốc độ API, dùng ảnh mẫu nhỏ, rút ngắn thời gian lưu và dọn tài nguyên sau lab.</td>
+      </tr>
+  </tbody>
+</table>
+<h2 id="8-kết-quả-kỳ-vọng">8. kết quả kỳ vọng</h2>
+<ul>
+<li>Ảnh ngang 1280 × 720 trả về HTTP 200 và JPEG 320 × 180.</li>
+<li>Ảnh dọc 720 × 1280 trả về HTTP 200 và JPEG 180 × 320.</li>
+<li>Tệp văn bản bị từ chối với HTTP 415. Dữ liệu hỏng khai báo là JPEG bị từ chối với HTTP 400.</li>
+<li>Có thể đối chiếu một lượt chạy thành công bằng mã ảnh trong log và hai object tương ứng trên S3.</li>
+</ul>
+<p>Đây là bản đề xuất. Kết quả trên AWS và minh chứng web sẽ được ghi ở giai đoạn thực hành.</p>
 
 
 

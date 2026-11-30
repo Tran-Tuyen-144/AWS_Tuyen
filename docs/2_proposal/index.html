@@ -6,7 +6,7 @@
     <meta name="generator" content="Hugo 0.134.3">
     <meta
   name="description"
-  content="A small static site behind CloudFront with a private S3 origin."
+  content="A proposed AWS lab for generating image thumbnails."
 />
 <meta name="author" content="Trần Mộng Tuyền" />
 
@@ -677,10 +677,14 @@
                     <div class="progress">
   <div class="wrapper"><nav id="TableOfContents">
   <ul>
-    <li><a href="#problem-statement">problem statement</a></li>
-    <li><a href="#scope-and-deliverables">scope and deliverables</a></li>
-    <li><a href="#milestones">milestones</a></li>
-    <li><a href="#costs-and-acceptance">costs and acceptance</a></li>
+    <li><a href="#1-executive-summary">1. executive summary</a></li>
+    <li><a href="#2-problem-goals-and-scope">2. problem, goals and scope</a></li>
+    <li><a href="#3-proposed-architecture">3. proposed architecture</a></li>
+    <li><a href="#4-technical-implementation-plan">4. technical implementation plan</a></li>
+    <li><a href="#5-planned-milestones">5. planned milestones</a></li>
+    <li><a href="#6-cost-estimate">6. cost estimate</a></li>
+    <li><a href="#7-risks-and-mitigation">7. risks and mitigation</a></li>
+    <li><a href="#8-expected-results">8. expected results</a></li>
   </ul>
 </nav></div>
 </div>
@@ -705,47 +709,194 @@
 
 
 
-	<h2 id="problem-statement">problem statement</h2>
-<p>A static website needs to load both the document and its assets on every release. This workshop shows how to inspect the deliverable locally and prepare a public HTTPS URL while keeping the files in a private S3 bucket.</p>
-<h2 id="scope-and-deliverables">scope and deliverables</h2>
+	<h2 id="1-executive-summary">1. executive summary</h2>
+<p><strong>Image Thumbnail Generation on AWS</strong> is a proposed on-demand image processing lab. It accepts a JPEG or PNG, returns a JPEG whose longest edge is at most 320 px, and stores both files in private Amazon S3. The goal is to practice connecting API Gateway, Lambda, S3, and CloudWatch in a reproducible lab.</p>
+<h2 id="2-problem-goals-and-scope">2. problem, goals and scope</h2>
+<p>Pages that list images need smaller previews to reduce the amount of data visitors download. Resizing files manually adds repetitive work and may yield inconsistent dimensions. The proposed API creates a thumbnail on demand for each upload.</p>
 <table>
   <thead>
       <tr>
           <th style="text-align: left">Item</th>
-          <th style="text-align: left">Deliverable</th>
+          <th style="text-align: left">Proposed scope</th>
       </tr>
   </thead>
   <tbody>
       <tr>
-          <td style="text-align: left">Sample website</td>
-          <td style="text-align: left">One HTML page and one CSS file with a relative asset path</td>
+          <td style="text-align: left">Intended audience</td>
+          <td style="text-align: left">Students practicing AWS and people who need previews for image lists.</td>
       </tr>
       <tr>
-          <td style="text-align: left">Local acceptance</td>
-          <td style="text-align: left">Package and extract the site, then check the homepage, stylesheet and missing file over HTTP</td>
+          <td style="text-align: left">Input</td>
+          <td style="text-align: left">Still JPEG or PNG up to 2 MiB and 16 megapixels. Use sample images for the lab.</td>
       </tr>
       <tr>
-          <td style="text-align: left">Proposed AWS infrastructure</td>
-          <td style="text-align: left">Private S3 REST origin, CloudFront distribution and Origin Access Control</td>
+          <td style="text-align: left">Output</td>
+          <td style="text-align: left">JPEG that preserves aspect ratio, caps the longest edge at 320 px, and keeps smaller images at their original dimensions.</td>
       </tr>
       <tr>
-          <td style="text-align: left">Handover</td>
-          <td style="text-align: left">Source files, CloudFormation template, editable architecture and a validation checklist</td>
+          <td style="text-align: left">Testing scope</td>
+          <td style="text-align: left">Call the API from CloudShell and check JPEG dimensions, S3 objects, and CloudWatch logs.</td>
       </tr>
   </tbody>
 </table>
-<h2 id="milestones">milestones</h2>
-<ol>
-<li>Inspect the sample website and identify each file the browser requests.</li>
-<li>Run and record the local HTTP checks.</li>
-<li>Review the architecture and confirm that the bucket policy is restricted to the distribution.</li>
-<li>Deploy the sample when the AWS account and permissions are available. Record actual responses and remove the lab resources after testing.</li>
-</ol>
-<h2 id="costs-and-acceptance">costs and acceptance</h2>
-<p>S3 requests and storage, CloudFront delivery and any associated usage determine the cost. The local run uses Python and static files. For the AWS run, the acceptance checks are a working HTTPS homepage, a separate successful CSS request, and denied anonymous access to an existing S3 object. On 29 November 2026, I ran these checks in Sydney and observed HTTP 200, 200 and 403 respectively. <a href="../5_workshop/5.5_validation/index.html">See the validation evidence</a>
-.</p>
-<a href="../5_workshop/index.html">Open the workshop and sample files</a>
+<h2 id="3-proposed-architecture">3. proposed architecture</h2>
+<figure class="workshop-figure">
+  <img src="../images/thumbnail_proposal/architecture.png?featherlight=false" alt="Proposed architecture using API Gateway, Lambda, S3, and CloudWatch. A GitHub Pages interface is an option for a later phase." loading="lazy">
+  <figcaption>Proposed architecture. CloudShell sends images directly to the API during the lab. A static interface may be added later.</figcaption>
+</figure>
 
+<a href="../images/thumbnail_proposal/architecture.drawio" download>Download the editable draw.io diagram</a>
+
+<ol>
+<li>The client sends an image over HTTPS to <code>POST /thumbnail</code> on API Gateway.</li>
+<li>Lambda checks the file and uses Pillow to apply orientation, preserve aspect ratio, and create the JPEG.</li>
+<li>Lambda writes objects to the <code>originals/</code> and <code>thumbnails/</code> prefixes in S3, logs the result to CloudWatch, and returns the JPEG through API Gateway.</li>
+</ol>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: left">Component</th>
+          <th style="text-align: left">Reason for selection</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: left">Amazon API Gateway HTTP API</td>
+          <td style="text-align: left">Provides a managed HTTPS endpoint with Lambda integration and request throttling.</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">AWS Lambda</td>
+          <td style="text-align: left">Runs on demand for a small, intermittent workload and supports image processing with Python and Pillow.</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">Amazon S3</td>
+          <td style="text-align: left">Stores original and derived files with key prefixes, public access controls, and Lifecycle expiration.</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">Amazon CloudWatch</td>
+          <td style="text-align: left">Provides logs to correlate individual requests and the <code>Lambda Errors</code> metric to track invocation failures.</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">AWS IAM and AWS CloudFormation</td>
+          <td style="text-align: left">IAM limits the function&rsquo;s write permissions. CloudFormation makes the infrastructure repeatable and supports stack-based cleanup.</td>
+      </tr>
+  </tbody>
+</table>
+<p>The design plans to block public access to S3, scope Lambda writes to the required prefixes, and enforce input size limits. CloudFormation supports repeatable setup, CloudWatch supports monitoring, and Lifecycle limits retention. These decisions address security, operations, and cost in the AWS Well-Architected Framework.</p>
+<h2 id="4-technical-implementation-plan">4. technical implementation plan</h2>
+<ol>
+<li>Prepare a landscape image, a portrait image, and a text file for the rejection test. Use <code>us-east-1</code> to align the deployment with the cost estimate.</li>
+<li>Package the image processing code in CloudShell. Create the CloudFormation stack in the AWS Console and get its endpoint from <strong>Outputs</strong>.</li>
+<li>Send test files through the API. Check the objects in Amazon S3, then review logs, invocation count, and alarm state in CloudWatch.</li>
+<li>Record the results, export the AWS Pricing Calculator estimate, and remove the lab resources.</li>
+</ol>
+<h2 id="5-planned-milestones">5. planned milestones</h2>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: left">Session</th>
+          <th style="text-align: left">Work</th>
+          <th style="text-align: left">Expected output</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: left">1</td>
+          <td style="text-align: left">Finalize scope, architecture, and test cases.</td>
+          <td style="text-align: left">Proposal and editable diagram.</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">2</td>
+          <td style="text-align: left">Prepare code and deploy the infrastructure.</td>
+          <td style="text-align: left">A successful stack and callable endpoint.</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">3</td>
+          <td style="text-align: left">Test valid and invalid inputs.</td>
+          <td style="text-align: left">HTTP results, JPEG dimensions, and S3 and CloudWatch observations.</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">4</td>
+          <td style="text-align: left">Confirm costs, record outcomes, and clean up.</td>
+          <td style="text-align: left">Saved estimate, instructions, and stack cleanup status.</td>
+      </tr>
+  </tbody>
+</table>
+<h2 id="6-cost-estimate">6. cost estimate</h2>
+<p>The reference scenario in <strong>N. Virginia (<code>us-east-1</code>)</strong> assumes 1,000 images per month at roughly 500 KB per original and 50 KB per thumbnail. It allows up to 2,000 billable HTTP requests, including preflight for the optional web client. Lambda x86_64 is estimated at 300 ms per invocation with 512 MB of memory.</p>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: left">Service</th>
+          <th style="text-align: left">Planned inputs</th>
+          <th style="text-align: right">Approx. USD/month</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: left">API Gateway HTTP API</td>
+          <td style="text-align: left">2,000 billable requests and 0.05 GB of returned data.</td>
+          <td style="text-align: right">0.0065</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">Lambda</td>
+          <td style="text-align: left">1,000 invocations, 512 MB, 300 ms each.</td>
+          <td style="text-align: right">0.0027</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">S3 Standard</td>
+          <td style="text-align: left">2,000 writes and 0.03 GB average storage.</td>
+          <td style="text-align: right">0.0107</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">CloudWatch</td>
+          <td style="text-align: left">0.01 GB log ingestion, 0.003 GB log storage, and one standard alarm.</td>
+          <td style="text-align: right">0.1051</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><strong>Total before discounts and tax</strong></td>
+          <td style="text-align: left"></td>
+          <td style="text-align: right"><strong>About 0.125</strong></td>
+      </tr>
+  </tbody>
+</table>
+<p>The table uses published rates and the assumptions above. A saved estimate link will be added after entering the inputs in the <a href="https://calculator.aws/#/addService">AWS Pricing Calculator</a>. Rate references are <a href="https://aws.amazon.com/api-gateway/pricing/">API Gateway</a>, <a href="https://aws.amazon.com/lambda/pricing/">Lambda</a>, <a href="https://aws.amazon.com/s3/pricing/">S3</a>, and <a href="https://aws.amazon.com/cloudwatch/pricing/">CloudWatch</a>.</p>
+<p>Test images are planned to expire after one day and logs after seven days. After collecting the required evidence, empty the image bucket, remove the stack, and delete the bucket holding the lab&rsquo;s deployment package.</p>
+<h2 id="7-risks-and-mitigation">7. risks and mitigation</h2>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: left">Risk</th>
+          <th style="text-align: left">Proposed mitigation</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: left">Corrupt or oversized image</td>
+          <td style="text-align: left">Check file contents, pixel count, and byte size before processing. Return the matching HTTP status.</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">Missing IAM permissions during stack creation</td>
+          <td style="text-align: left">Check the lab account permissions and inspect the first failed CloudFormation event.</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">Direct access to files in S3</td>
+          <td style="text-align: left">Enable Block Public Access and scope access by role.</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">Unexpected lab costs</td>
+          <td style="text-align: left">Throttle requests, use small sample images, limit retention, and remove the lab resources after testing.</td>
+      </tr>
+  </tbody>
+</table>
+<h2 id="8-expected-results">8. expected results</h2>
+<ul>
+<li>A 1280 × 720 landscape image returns HTTP 200 and a 320 × 180 JPEG.</li>
+<li>A 720 × 1280 portrait image returns HTTP 200 and a 180 × 320 JPEG.</li>
+<li>A text file is rejected with HTTP 415. Corrupt data declared as JPEG is rejected with HTTP 400.</li>
+<li>A successful request can be traced by matching its logged image ID with the two objects in S3.</li>
+</ul>
+<p>This is a proposal. AWS results and web evidence will be recorded in the implementation phase.</p>
 
 
 
