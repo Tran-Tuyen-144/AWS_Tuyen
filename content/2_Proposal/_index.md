@@ -26,7 +26,7 @@ Pages that list images need smaller previews to reduce the amount of data visito
 
 {{< media src="images/thumbnail_proposal/architecture.png?featherlight=false" alt="Proposed architecture using API Gateway, Lambda, S3, and CloudWatch. A GitHub Pages interface is an option for a later phase." caption="Proposed architecture. CloudShell sends images directly to the API during the lab. A static interface may be added later." >}}
 
-{{< asset_link src="images/thumbnail_proposal/architecture.drawio" text="Download the editable draw.io diagram" download="yes" >}}
+{{< asset_link src="images/thumbnail_proposal/architecture.drawio" text="Download the reference draw.io diagram" download="yes" >}}
 
 1. The client sends an image over HTTPS to `POST /thumbnail` on API Gateway.
 2. Lambda checks the file and uses Pillow to apply orientation, preserve aspect ratio, and create the JPEG.
@@ -48,6 +48,8 @@ The design plans to block public access to S3, scope Lambda writes to the requir
 2. Package the image processing code in CloudShell. Create the CloudFormation stack in the AWS Console and get its endpoint from **Outputs**.
 3. Send test files through the API. Check the objects in Amazon S3, then review logs, invocation count, and alarm state in CloudWatch.
 4. Record the results, export the AWS Pricing Calculator estimate, and remove the lab resources.
+
+{{< section_link ref="/5_Workshop/thumbnail_lab" text="Open the lab and evidence guide" >}}
 
 ## 5. planned milestones
 

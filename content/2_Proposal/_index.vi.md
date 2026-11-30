@@ -26,7 +26,7 @@ Trang hiển thị danh sách ảnh cần bản xem trước nhẹ để giảm 
 
 {{< media src="images/thumbnail_proposal/architecture.png?featherlight=false" alt="Luồng đề xuất qua API Gateway, Lambda, S3 và CloudWatch. Giao diện GitHub Pages là phương án cho giai đoạn sau." caption="Sơ đồ kiến trúc dự kiến. Giai đoạn thực hành dùng CloudShell để gửi ảnh trực tiếp tới API. Giao diện tĩnh có thể được bổ sung ở giai đoạn sau." >}}
 
-{{< asset_link src="images/thumbnail_proposal/architecture.drawio" text="Tải sơ đồ draw.io để chỉnh sửa" download="yes" >}}
+{{< asset_link src="images/thumbnail_proposal/architecture.drawio" text="Tải bản tham khảo draw.io" download="yes" >}}
 
 1. Máy khách gửi ảnh qua HTTPS đến `POST /thumbnail` trên API Gateway.
 2. Lambda kiểm tra tệp rồi dùng Pillow để chỉnh hướng ảnh, giữ tỷ lệ và tạo JPEG.
@@ -48,6 +48,8 @@ Thiết kế dự kiến chặn truy cập công khai vào S3, cấp quyền ghi
 2. Đóng gói mã xử lý ảnh trên CloudShell. Dùng AWS Console để tạo stack CloudFormation và lấy endpoint từ tab **Outputs**.
 3. Gửi các tệp thử qua API. Mở Amazon S3 để đối chiếu object, rồi mở CloudWatch để xem log, số lần gọi và trạng thái alarm.
 4. Ghi kết quả thu được, xuất bản dự toán từ AWS Pricing Calculator và dọn tài nguyên khi kết thúc lab.
+
+{{< section_link ref="/5_Workshop/thumbnail_lab" text="Mở hướng dẫn thực hành và chụp minh chứng" >}}
 
 ## 5. lộ trình dự kiến
 
