@@ -3,19 +3,19 @@ title: "Workshop"
 weight: 5
 chapter: false
 pre: "<b>5.</b> "
-description: "Architecture, deployment steps and AWS validation evidence."
-searchTerms: "S3 CloudFront OAC AWS lab hosting CDN"
+description: "Cloud Library Management System and Tran Mong Tuyen's React/Vite frontend work."
+searchTerms: "Cloud Library React Vite frontend"
 ---
 
-## image thumbnail generation on AWS
+## Cloud Library Management System
 
-Create the stack in the AWS Console and test image processing in CloudShell. The guide includes the lab package and a list of screenshots to capture.
+Cloud Library is a team project that brings physical and digital collections into a single application. This workshop follows the interfaces readers use to find and read books and track loans, the workspace authors use to prepare drafts, and the filters staff use to find records.
 
+My contribution focused on React and Vite screens, including the layout, catalog, shelves, reader and audio controls, loan notifications, author workspace, and management filters. Early frontend development used sample data. The merged application connects these screens to the team API where supported. The `final` branch documents the team's integrated architecture.
 
-## delivering a static website with private Amazon S3 and CloudFront
+- [Project source · final branch](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/tree/final)
+- [Munbetis's Workshop · structure reference](https://munbetis.github.io/fcaj-internship-report/vi/5-workshop/)
 
-On **29 November 2026**, I deployed the “Thư viện mẫu” HTML/CSS site on AWS. The CloudFormation stack and S3 bucket were in Sydney (`ap-southeast-2`). The homepage and stylesheet returned HTTP 200 through CloudFront, and the anonymous direct S3 object request returned HTTP 403.
-
-{{< section_link ref="/5_Workshop/5.5_Validation" text="See the lab results and evidence" >}}
+## workshop contents
 
 {{< pages >}}

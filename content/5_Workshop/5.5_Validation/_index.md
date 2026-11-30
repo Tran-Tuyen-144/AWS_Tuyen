@@ -1,43 +1,31 @@
 ---
-title: "Validation"
+title: "Validation and results"
 weight: 5
 chapter: false
 pre: "<b>5.5.</b> "
-description: "Observed AWS HTTP results in Sydney, with screenshots."
-searchTerms: "validation http 200 403 404 tests"
+description: "Frontend build checks, recorded results, and cases to reproduce."
+searchTerms: "Cloud Library React Vite frontend"
 ---
 
-## AWS validation on 29 November 2026
+## recorded results
 
-I uploaded `index.html` and `assets/style.css` to the stack's S3 bucket in **Sydney (`ap-southeast-2`)**. I then opened the sample library website over HTTPS and ran three checks in CloudShell.
+| Area | Worklog evidence |
+| --- | --- |
+| Catalog and discovery | Reviewed navigation and the source file that supplies book shelves. |
+| Loan notifications | Cross-checked the loan identifier and read state when opening a loan from a notification. |
+| Drafts and filters | Examined the data for new and existing revisions and reviewed status filters. |
+| Frontend handover | Ran lint and build after fixing the `BookCopiesPanel` import. Archived `dist/`, checked its SHA-256, and extracted it to verify `index.html` and its assets. |
 
-| check | observed result | observation |
-| --- | --- | --- |
-| Homepage through CloudFront | **HTTP 200** | The browser displayed the sample library page. |
-| `/assets/style.css` through CloudFront | **HTTP 200** | The separate stylesheet request succeeded. |
-| Anonymous direct S3 request for `index.html` | **HTTP 403** | S3 denied the direct request for the uploaded object. |
+{{< media src="images/worklog/tuan_10_dong_goi_frontend.png?featherlight=false" alt="Cloud Library frontend packaging evidence" caption="Packaging the frontend build during handover." >}}
 
-{{< media src="images/lab_evidence/website_cloudfront.png" alt="The sample library page with its CloudFront domain in the browser address bar" caption="The sample page opened through CloudFront." >}}
+## reproduce the build checks
 
-{{< media src="images/lab_evidence/kiem_thu_http_sydney.png" alt="CloudShell shows HTTP 200 for the homepage and CSS and HTTP 403 for direct S3 access" caption="Three HTTP checks in CloudShell on 29 November 2026." >}}
-
-[CloudFront URL recorded during validation](https://d2vtteg8cfsxyu.cloudfront.net). The URL may become unavailable after cleanup.
-
-## repeat the checks
-
-In CloudShell, reuse the variables from deployment. The final request checks anonymous direct access to the uploaded file.
-
-
-```bash
-curl -sS -o /dev/null -w 'Homepage: %{http_code}\n' "$website/"
-curl -sS -o /dev/null -w 'CSS: %{http_code}\n' "$website/assets/style.css"
-curl -sS -o /dev/null -w 'Direct S3: %{http_code}\n' \
-  "https://$bucket.s3.$region.amazonaws.com/index.html"
+```powershell
+npm ci
+npm run lint
+npm run build
 ```
 
+After the build, check `dist/index.html` and its referenced JavaScript and CSS. Use the setup page to repeat the UI scenarios. For integration failures, check the HTTP response in the browser's **Network** panel and compare it with the displayed status. Share the timestamp and relevant request details with the backend team. Record sample-data checks separately from AWS integration acceptance.
 
-## local results before deployment
-
-The homepage and CSS returned HTTP 200. The `/missing.css` path returned HTTP 404 in the local run.
-
-{{< asset_link src="lab_frontend_static/ket_qua.txt" text="Read the local test output" >}} · {{< asset_link src="lab_frontend_static/ket_qua_cau_hinh.txt" text="Read the template check output" >}}
+- [Final branch run and verification guide](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/d9d2cd2437ce05b4bd1be67becebfaee2cdcbfc1/README.md)

@@ -1,23 +1,25 @@
 ---
-title: "Dọn tài nguyên"
+title: "Kết thúc bài thực hành"
 weight: 6
 chapter: false
 pre: "<b>5.6.</b> "
-description: "Xóa object mẫu và stack của bài lab."
-searchTerms: "dọn dẹp xóa tài nguyên stack"
+description: "Dừng môi trường phát triển và quản lý dữ liệu thử đúng phạm vi."
+searchTerms: "Cloud Library React Vite frontend"
 ---
 
-## sau khi kiểm thử AWS
+## trên máy phát triển
 
-Dùng lại các giá trị lấy từ stack của bài. Kiểm tra bucket chỉ chứa tệp thực hành và tên stack đúng với bài lab. Xóa hai object mẫu trước khi xóa stack để CloudFormation có thể dọn bucket, distribution và OAC.
+1. Dừng chương trình bằng `Ctrl+C` trong terminal chạy `npm start` hoặc Vite.
+2. Giữ lại bản build và checksum có liên quan đến bàn giao nếu cần đối chiếu. Có thể xóa thư mục `dist/` cục bộ sau khi đã lưu bản cần nộp. Lệnh `npm run build` sẽ tạo lại thư mục này.
+3. Khi chụp minh chứng, chỉ trình bày dữ liệu thử cần thiết. Đăng xuất khỏi tài khoản dùng để thực hành.
 
+## trên môi trường nhóm
 
-```bash
-aws s3 rm "s3://$bucket/index.html" --region "$region"
-aws s3 rm "s3://$bucket/assets/style.css" --region "$region"
-aws cloudformation delete-stack --stack-name "$stack" --region "$region"
-aws cloudformation wait stack-delete-complete --stack-name "$stack" --region "$region"
-```
+Chạy giao diện theo hướng dẫn chỉ sử dụng hạ tầng có sẵn. Nếu tạo dữ liệu thử được phép, dọn đúng bản ghi thử theo quyền và quy trình của nhóm. Việc thay đổi hoặc dọn bucket, bảng, User Pool và distribution dùng chung thuộc phạm vi vận hành của nhóm.
 
 
-Nếu xóa stack thất bại, mở mục sự kiện của CloudFormation để xem nguyên nhân. Bucket còn tệp hoặc CloudFront đang trong quá trình vô hiệu hóa có thể ảnh hưởng quá trình xóa. Với lần chạy cục bộ, script tự dọn thư mục tạm sau khi kết thúc.
+## kiểm soát chi phí khi kiểm thử
+
+Bản chạy giao diện tại máy có thể gửi yêu cầu tới backend AWS dùng chung. Ưu tiên các thao tác đọc và bộ dữ liệu thử nhỏ khi cần kiểm tra giao diện. Khi nhóm cần dự toán riêng cho môi trường thử, ghi rõ số lượt gọi API, thời gian chạy Lambda, lượng dữ liệu S3 và lưu lượng CloudFront. Đối chiếu chi phí dự toán với dữ liệu theo dõi của môi trường tương ứng.
+
+- [Mã nguồn và hướng dẫn vận hành của nhóm](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/d9d2cd2437ce05b4bd1be67becebfaee2cdcbfc1/README.md)

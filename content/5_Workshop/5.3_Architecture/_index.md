@@ -1,29 +1,24 @@
 ---
-title: "Architecture"
+title: "Architecture and data flow"
 weight: 3
 chapter: false
 pre: "<b>5.3.</b> "
-description: "Viewer HTTPS, OAC signing and the bucket policy."
-searchTerms: "architecture diagram drawio OAC cloudfront cache private s3"
+description: "React, integration boundaries, and the team's AWS services."
+searchTerms: "Cloud Library React Vite frontend"
 ---
 
-{{< media src="images/architecture_en.png" alt="Browser sends HTTPS to CloudFront. OAC signs origin requests to the private Amazon S3 bucket." caption="HTTPS for visitors and signed requests to the private origin" class="" >}}
+## team architecture
 
-{{< asset_link src="lab_frontend_static/kien_truc_s3_cloudfront.drawio" text="Download the editable architecture (draw.io)" download="yes" >}}
+{{< media src="images/cloud_library_workshop/frontend_flow.svg?featherlight=false" alt="The React browser client uses Cognito. CloudFront serves frontend files from S3 and forwards API requests to API Gateway and Lambda, with DynamoDB and a content S3 bucket behind the backend." caption="High-level request flow based on the final branch." >}}
 
-## request flow
-
-1. The viewer requests `/` over HTTPS. CloudFront uses `index.html` as the default root object.
-2. If the object has to be fetched from the origin, CloudFront signs the origin request with OAC and sends it to the bucket's regional S3 REST endpoint.
-3. S3 applies the bucket policy. Object reads are allowed for the CloudFront service principal when `AWS:SourceArn` identifies the lab distribution.
-4. The browser requests `assets/style.css` separately through the same distribution. S3 Block Public Access is enabled on the bucket.
-
-| Setting | Value in the lab |
+| Frontend flow | Component responsibility |
 | --- | --- |
-| Origin | S3 regional REST endpoint |
-| OAC | S3 · always sign · SigV4 |
-| Viewer protocol | Redirect HTTP to HTTPS |
-| Default root object | `index.html` |
-| S3 access | Bucket owner enforced · all four public access blocks on |
+| Load the interface | CloudFront serves React/Vite files from a private S3 bucket. OAC allows CloudFront to read the origin. |
+| Sign in and call the API | Amazon Cognito manages identity. The frontend passes session information to the API and displays sign-in, session expiry, or permission feedback. |
+| Catalog, drafts, and loans | API Gateway and Lambda receive requests. The backend checks permissions, and DynamoDB stores application records. |
+| Covers and documents | S3 stores files. For flows that require file access, the backend checks permissions and issues a signed URL. |
+| Diagnose errors | The team uses CloudWatch to inspect backend errors. The frontend gives users feedback they can act on. |
 
-[AWS · Restrict access to an Amazon S3 origin](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html) · [AWS · Default root object](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DefaultRootObject.html) · [AWS architecture icons](https://aws.amazon.com/architecture/icons/)
+Sample data supported early screen development. The merged frontend uses API adapters to receive shared data. Reader, author, and staff actions are subject to backend role checks.
+
+- [API and session code](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/d9d2cd2437ce05b4bd1be67becebfaee2cdcbfc1/app/src/api/runtime.js) · [Team infrastructure template](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/d9d2cd2437ce05b4bd1be67becebfaee2cdcbfc1/app/infra/template.mjs)

@@ -1,28 +1,29 @@
 ---
-title: "Prerequisites"
+title: "Setup and running the project"
 weight: 2
 chapter: false
 pre: "<b>5.2.</b> "
-description: "Python for local checks and AWS CLI for deployment."
-searchTerms: "requirements powershell python scripts"
+description: "Run the final branch with Node.js and PowerShell."
+searchTerms: "Cloud Library React Vite frontend"
 ---
 
-## local practice
+## prerequisites
 
-Use Python 3, a browser and PowerShell. From the extracted workshop source, go to the lab directory and run the two checks.
+Install Git, Node.js **22.12** or later, and npm. You also need an Internet connection. Run the following in PowerShell. If the repository is already available locally, switch to `final` and open its `app` directory.
 
 ```powershell
-Set-Location .\static\lab_frontend_static
-py -3 verify_lab.py
-py -3 check_hosting.py
+git clone --branch final --single-branch https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem.git
+cd CloudLibraryManagementSystem/app
+npm ci
+npm start
 ```
 
-The first command creates and restores a temporary ZIP, then starts a loopback server for the three HTTP requests. The second reads the JSON template and checks the settings used in this lab. You can use `python` in place of `py -3` if that is the command available on your computer.
+Open the URL printed in the terminal, usually `http://127.0.0.1:5173/`. The launcher serves the frontend build and forwards API requests to the shared AWS backend configured in `share.config.json`. That backend must be available for the integrated flows.
 
-- {{< asset_link src="lab_frontend_static/verify_lab.py" text="Local package and HTTP test" download="yes" >}}
-- {{< asset_link src="lab_frontend_static/check_hosting.py" text="Template configuration check" download="yes" >}}
-- {{< asset_link src="lab_frontend_static/hosting_template.json" text="CloudFormation template" download="yes" >}}
+## checking the interface
 
-## AWS deployment with CloudShell
+1. Open the catalog, filter by title or category, and open a book.
+2. Use an authorized test account to check favorites, progress, or notifications.
+3. Use an approved test environment and data for draft saves or loan requests. Write actions in the shared environment can change team data.
 
-Open AWS CloudShell in an account authorized to manage CloudFormation, S3 and CloudFront. The recorded run used Sydney (`ap-southeast-2`) for the CloudFormation stack and S3 bucket. CloudFront is global. For a new run, confirm which Region the lab account permits.
+- [Run instructions in the final source](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/d9d2cd2437ce05b4bd1be67becebfaee2cdcbfc1/README.md)

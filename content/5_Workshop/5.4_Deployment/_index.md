@@ -1,65 +1,30 @@
 ---
-title: "Deploying the sample"
+title: "Frontend walkthrough"
 weight: 4
 chapter: false
 pre: "<b>5.4.</b> "
-description: "Windows packaging and CloudShell deployment in Sydney."
-searchTerms: "deploy cloudformation validate-template s3 sync"
+description: "Frontend screens, source components, and walkthrough steps."
+searchTerms: "Cloud Library React Vite frontend"
 ---
 
-## prepare the package for CloudShell
+## discover, read, and listen
 
-Open PowerShell in `static/lab_frontend_static/` and package the CloudFormation template and website directory. In CloudShell, choose **Actions → Upload file** and upload `fcaj_lab.zip`.
+Open the catalog and use its filters to narrow the list. Select a book card and check the title, cover, status, and link to the reader. For a text title, switch chapters and open the audio controls to test play, pause, and speed. The UI uses voices available in the browser. API-based audio depends on the team's environment configuration.
 
+- [BookCarousel](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/d9d2cd2437ce05b4bd1be67becebfaee2cdcbfc1/app/src/components/books/BookCarousel.jsx) · [ReaderPage](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/d9d2cd2437ce05b4bd1be67becebfaee2cdcbfc1/app/src/pages/ReaderPage.jsx) · [ReaderAudioPlayer](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/d9d2cd2437ce05b4bd1be67becebfaee2cdcbfc1/app/src/pages/ReaderAudioPlayer.jsx)
 
-```powershell
-Compress-Archive -Path .\hosting_template.json, .\site -DestinationPath .\fcaj_lab.zip -Force
-```
+## loan notifications and reading history
 
+Use a test account that has a loan and a corresponding notification. Open the bell, select the notification, and cross-check the loan details with its identifier or status. Check the read indicator and open reading history. With an account that has no data, check the empty state. These notifications appear inside the application.
 
-{{< asset_link src="lab_frontend_static/hosting_template.json" text="Download hosting_template.json" download="yes" >}}
+{{< media src="images/worklog/tuan_5_thong_bao_muon_sach.png?featherlight=false" alt="Frontend evidence for opening a loan from a notification" caption="Frontend evidence from the week 5 worklog." >}}
 
-## create the stack in Sydney
+- [NotificationCenter](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/d9d2cd2437ce05b4bd1be67becebfaee2cdcbfc1/app/src/components/layout/NotificationCenter.jsx)
 
-Run the following commands in CloudShell. Keep the same session for the stack name, Region and output values. Wait for `CREATE_COMPLETE` before uploading the files.
+## drafts and management
 
+In a test environment, sign in as an author, open a draft, edit the title, and save. Verify the response and reopen the same draft. With a staff role, enter a search term in the management list and change the status filter. Check a matching case and an empty case.
 
-```bash
-lab_dir=$(mktemp -d "$HOME/fcaj-lab.XXXXXX")
-unzip "$HOME/fcaj_lab.zip" -d "$lab_dir"
-cd "$lab_dir"
+{{< media src="images/worklog/tuan_6_bo_loc_quan_ly.png?featherlight=false" alt="Evidence of the management filters" caption="Management filters from the week 6 worklog." >}}
 
-region=ap-southeast-2
-stack="fcaj-static-lab-$(date +%Y%m%d-%H%M%S)"
-aws cloudformation deploy --template-file hosting_template.json \
-  --stack-name "$stack" --region "$region"
-```
-
-
-## upload the website to S3
-
-
-```bash
-bucket=$(aws cloudformation describe-stacks \
-  --stack-name "$stack" --region "$region" \
-  --query "Stacks[0].Outputs[?OutputKey=='BucketName'].OutputValue | [0]" \
-  --output text)
-
-website=$(aws cloudformation describe-stacks \
-  --stack-name "$stack" --region "$region" \
-  --query "Stacks[0].Outputs[?OutputKey=='WebsiteUrl'].OutputValue | [0]" \
-  --output text)
-
-aws s3 sync ./site/ "s3://$bucket/" --region "$region"
-echo "$website"
-```
-
-
-The sync command uploads `index.html` and `assets/style.css` to the bucket. Open the printed CloudFront URL to view the page.
-
-## issues in the recorded deployment
-
-- The first attempt targeted Singapore (`ap-southeast-1`). A service control policy denied `cloudformation:DescribeStacks`. I then checked the stack in Sydney (`ap-southeast-2`), received a response indicating that it did not exist there, and successfully created it in that Region.
-- While waiting, I pressed Ctrl+C in CloudShell. I checked the existing stack in Sydney before uploading the files. The stack returned its S3 bucket name and CloudFront URL, and the three HTTP checks produced the expected results.
-
-{{< section_link ref="/5_Workshop/5.5_Validation" text="See the AWS validation evidence" >}}
+- [AuthorDraftForm](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/d9d2cd2437ce05b4bd1be67becebfaee2cdcbfc1/app/src/pages/AuthorDraftForm.jsx) · [ManagementPage](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/d9d2cd2437ce05b4bd1be67becebfaee2cdcbfc1/app/src/pages/ManagementPage.jsx)

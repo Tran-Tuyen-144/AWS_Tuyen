@@ -1,19 +1,26 @@
 ---
-title: "Introduction"
+title: "Overview and frontend scope"
 weight: 1
 chapter: false
 pre: "<b>5.1.</b> "
-description: "The local exercise and its AWS deployment."
-searchTerms: "introduction sample html css"
+description: "Project objectives and the frontend contribution."
+searchTerms: "Cloud Library React Vite frontend"
 ---
 
-This lab starts from two local files, an HTML document and its stylesheet. I checked the archive and served the extracted copy over HTTP. I then deployed the same files through CloudFront using a private S3 bucket as its origin.
+## problem
 
-## lab outputs
+Readers need to find books, distinguish digital titles from physical copies available to borrow, and track their requests in one interface. Authors need to know whether a draft is saved or awaiting review. Librarians need filters to identify records that require attention.
 
-- An extractable site package with `index.html` and `assets/style.css`.
-- A local test result showing 200 for the homepage and stylesheet and 404 for a missing path.
-- A CloudFormation template defining a private S3 origin, a CloudFront distribution, OAC and a scoped read policy.
-- AWS HTTPS and direct S3 access results with browser and CloudShell screenshots.
+## frontend contribution
 
-{{< asset_link src="lab_frontend_static/site/index.html" text="Open the HTML/CSS example" >}}
+| Area | Work completed |
+| --- | --- |
+| Book discovery | Organized navigation, book cards and shelves, and reviewed how readers reach book details. |
+| Reading and listening | Supported chapter and PDF views and reviewed playback controls, speed, volume, and voice selection available in the browser. |
+| Borrowing | Reviewed navigation from in-app notifications to loan details, read status, and reader history. |
+| Author and staff tools | Reviewed draft creation and editing, save feedback, and keyword or status filters. |
+| Handover | Checked imports, lint, and build output and packaged `dist/` for the team. |
+
+The frontend displays API data and statuses. The team's backend and infrastructure handle business permissions, inventory, authentication, and shared storage.
+
+{{< media src="images/worklog/tuan_4_danh_muc_cloud_library.png?featherlight=false" alt="Cloud Library catalog interface" caption="Catalog interface recorded in the internship worklog." >}}

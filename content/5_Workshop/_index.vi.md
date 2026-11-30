@@ -3,19 +3,19 @@ title: "Workshop"
 weight: 5
 chapter: false
 pre: "<b>5.</b> "
-description: "Kiến trúc, hướng dẫn triển khai và minh chứng kiểm thử trên AWS."
-searchTerms: "lab triển khai amazon s3 cloudfront oac"
+description: "Cloud Library Management System và phần giao diện React/Vite của Trần Mộng Tuyền."
+searchTerms: "Cloud Library React Vite frontend"
 ---
 
-## tạo ảnh thu nhỏ trên AWS
+## Cloud Library Management System
 
-Thực hành tạo stack bằng AWS Console và kiểm thử ảnh qua CloudShell. Hướng dẫn có gói mã và danh sách màn hình cần chụp.
+Cloud Library là đồ án nhóm kết hợp quản lý sách giấy với thư viện số. Phần frontend trình bày cách độc giả tìm và đọc sách, theo dõi phiếu mượn, cách tác giả soạn bản thảo và cách nhân sự tra cứu nghiệp vụ.
 
+Em phụ trách giao diện React/Vite. Phạm vi ghi nhận gồm bố cục, danh mục và kệ sách, khu vực đọc và nghe sách, thông báo mượn, màn hình tác giả và bộ lọc quản lý. Bản giao diện dùng dữ liệu mẫu trong giai đoạn phát triển ban đầu. Khi gộp với bản chung, các màn hình được nối vào API theo khả năng của từng luồng. Nhánh `final` dùng để đối chiếu kiến trúc tích hợp của nhóm.
 
-## phân phối website tĩnh với Amazon S3 riêng tư và CloudFront
+- [Mã nguồn dự án · nhánh final](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/tree/final)
+- [Workshop của Munbetis · tài liệu tham khảo cách tổ chức](https://munbetis.github.io/fcaj-internship-report/vi/5-workshop/)
 
-Ngày **29/11/2026**, em triển khai trang HTML/CSS “Thư viện mẫu” trên AWS. Stack CloudFormation và bucket S3 đặt ở Sydney (`ap-southeast-2`). Trang chủ và CSS trả HTTP 200 qua CloudFront, còn yêu cầu ẩn danh trực tiếp đến tệp trên S3 trả HTTP 403.
-
-{{< section_link ref="/5_Workshop/5.5_Validation" text="Xem kết quả và ảnh minh chứng bài lab" >}}
+## nội dung workshop
 
 {{< pages >}}

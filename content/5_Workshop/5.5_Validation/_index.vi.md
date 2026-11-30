@@ -1,43 +1,31 @@
 ---
-title: "Kiểm thử"
+title: "Kiểm thử và đối chiếu kết quả"
 weight: 5
 chapter: false
 pre: "<b>5.5.</b> "
-description: "Kết quả HTTP thực tế trên AWS ở Sydney và ảnh minh chứng."
-searchTerms: "kiểm thử kết quả http 200 403 404 kiểm tra"
+description: "Kiểm tra đầu ra frontend và phân biệt kết quả đã ghi nhận với ca cần thử lại."
+searchTerms: "Cloud Library React Vite frontend"
 ---
 
-## kết quả kiểm thử trên AWS ngày 29/11/2026
+## kết quả đã ghi nhận
 
-Em tải `index.html` và `assets/style.css` lên bucket của stack tại **Sydney (`ap-southeast-2`)**. Sau đó em mở trang **Thư viện mẫu** qua HTTPS và kiểm tra ba yêu cầu trong CloudShell.
+| Hạng mục | Kết quả ghi trong nhật ký |
+| --- | --- |
+| Danh mục và khám phá sách | Rà điều hướng và tệp cung cấp dữ liệu cho kệ sách. |
+| Thông báo mượn | Đối chiếu mã phiếu khi mở từ thông báo và trạng thái đọc. |
+| Bản thảo và bộ lọc | Rà dữ liệu tạo mới, chỉnh phiên bản đã có và trường lọc theo trạng thái. |
+| Bàn giao frontend | Chạy lint và build sau khi xử lý import `BookCopiesPanel`. Nén `dist/`, đối chiếu SHA-256 và giải nén kiểm tra `index.html` cùng thư mục tài nguyên. |
 
-| phép thử | kết quả thực tế | nhận xét |
-| --- | --- | --- |
-| Mở trang chủ qua CloudFront | **HTTP 200** | Trình duyệt hiển thị đúng trang Thư viện mẫu. |
-| Mở `/assets/style.css` qua CloudFront | **HTTP 200** | Tệp CSS tải riêng thành công. |
-| Truy cập ẩn danh trực tiếp `index.html` qua S3 | **HTTP 403** | S3 từ chối yêu cầu đọc trực tiếp tệp đã tải lên. |
+{{< media src="images/worklog/tuan_10_dong_goi_frontend.png?featherlight=false" alt="Minh chứng đóng gói frontend Cloud Library" caption="Đóng gói bản dựng frontend trong giai đoạn bàn giao." >}}
 
-{{< media src="images/lab_evidence/website_cloudfront.png" alt="Trang Thư viện mẫu với tên miền CloudFront trên thanh địa chỉ" caption="Trang mẫu được mở trên trình duyệt qua CloudFront." >}}
+## kiểm tra lại từ mã nguồn
 
-{{< media src="images/lab_evidence/kiem_thu_http_sydney.png" alt="CloudShell hiển thị kết quả trang chủ 200, CSS 200 và S3 trực tiếp 403" caption="Kết quả ba yêu cầu HTTP trong CloudShell ngày 29/11/2026." >}}
-
-[Địa chỉ CloudFront ghi nhận lúc kiểm thử](https://d2vtteg8cfsxyu.cloudfront.net). Địa chỉ có thể ngừng hoạt động sau khi tài nguyên được dọn.
-
-## lệnh kiểm thử lại
-
-Trong CloudShell, dùng lại biến từ bước triển khai. Yêu cầu cuối kiểm tra truy cập ẩn danh tới tệp đã tải lên.
-
-
-```bash
-curl -sS -o /dev/null -w 'Homepage: %{http_code}\n' "$website/"
-curl -sS -o /dev/null -w 'CSS: %{http_code}\n' "$website/assets/style.css"
-curl -sS -o /dev/null -w 'Direct S3: %{http_code}\n' \
-  "https://$bucket.s3.$region.amazonaws.com/index.html"
+```powershell
+npm ci
+npm run lint
+npm run build
 ```
 
+Sau khi build, kiểm tra `dist/index.html` và các tệp JavaScript, CSS được tham chiếu. Dùng hướng dẫn chạy ở mục chuẩn bị để thử lại các kịch bản giao diện. Với lỗi tích hợp, kiểm tra phản hồi HTTP trong tab **Network**, đối chiếu với trạng thái hiển thị, rồi chuyển cho nhóm backend kèm thời điểm và thông tin yêu cầu phù hợp. Kết quả của frontend dùng dữ liệu mẫu và kết quả nghiệm thu tích hợp trên AWS được ghi riêng.
 
-## kết quả trên máy trước khi triển khai
-
-Trang chủ và CSS trả HTTP 200. Đường dẫn `/missing.css` trả HTTP 404 trên máy cục bộ.
-
-{{< asset_link src="lab_frontend_static/ket_qua.txt" text="Xem kết quả chạy lab cục bộ" >}} · {{< asset_link src="lab_frontend_static/ket_qua_cau_hinh.txt" text="Xem kết quả rà cấu hình" >}}
+- [Quy trình kiểm tra của nhóm trong nhánh final](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/d9d2cd2437ce05b4bd1be67becebfaee2cdcbfc1/README.md)

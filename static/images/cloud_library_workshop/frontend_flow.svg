@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 462" role="img" aria-labelledby="title desc">
+  <title id="title">Cloud Library frontend request flow</title>
+  <desc id="desc">The React frontend uses Cognito for identity. CloudFront serves assets from private Amazon S3 and routes API requests through API Gateway to Lambda. Lambda uses DynamoDB and S3 for data and publishes logs to CloudWatch.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#526d89"/>
+    </marker>
+    <style>
+      text{font-family:system-ui,sans-serif;fill:#172d48;text-anchor:middle;font-size:17px}
+      .hi{font-size:19px;font-weight:700}.small{fill:#486480;font-size:14px}
+      .box{fill:#fff;stroke:#c2d3e4;stroke-width:1.5}.client{fill:#eef4ff;stroke:#89abc9}
+      .network{fill:#edf8f7;stroke:#71b4b0}.data{fill:#f5f2fc;stroke:#b7aad7}
+      .line{fill:none;stroke:#526d89;stroke-width:2;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1120" height="462" rx="22" fill="#f4f8fc"/>
+  <rect class="box client" x="32" y="189" width="206" height="80" rx="13"/>
+  <text class="hi" x="135" y="223">React / Vite</text>
+  <text class="small" x="135" y="246">Browser / Trình duyệt</text>
+  <rect class="box" x="32" y="48" width="206" height="72" rx="13"/>
+  <text class="hi" x="135" y="78">Amazon Cognito</text>
+  <text class="small" x="135" y="101">Identity / Danh tính</text>
+  <path class="line" d="M135 189V120"/>
+  <rect class="box network" x="312" y="189" width="207" height="80" rx="13"/>
+  <text class="hi" x="415" y="223">Amazon CloudFront</text>
+  <text class="small" x="415" y="246">HTTPS · OAC</text>
+  <path class="line" d="M238 229H312"/>
+  <text class="small" x="275" y="215">HTTPS</text>
+  <rect class="box data" x="312" y="48" width="207" height="72" rx="13"/>
+  <text class="hi" x="415" y="78">Amazon S3</text>
+  <text class="small" x="415" y="101">Frontend build</text>
+  <path class="line" d="M415 189V120"/>
+  <rect class="box network" x="587" y="189" width="219" height="80" rx="13"/>
+  <text class="hi" x="696" y="223">API Gateway</text>
+  <text class="small" x="696" y="246">HTTP API</text>
+  <path class="line" d="M519 229H587"/>
+  <text class="small" x="553" y="215">API</text>
+  <rect class="box" x="876" y="189" width="212" height="80" rx="13"/>
+  <text class="hi" x="982" y="223">AWS Lambda</text>
+  <text class="small" x="982" y="246">Node.js / Express</text>
+  <path class="line" d="M806 229H876"/>
+  <rect class="box data" x="585" y="355" width="217" height="68" rx="13"/>
+  <text class="hi" x="694" y="383">Amazon DynamoDB</text>
+  <text class="small" x="694" y="406">Records / Dữ liệu</text>
+  <rect class="box data" x="876" y="355" width="212" height="68" rx="13"/>
+  <text class="hi" x="982" y="383">Amazon S3</text>
+  <text class="small" x="982" y="406">Content / Nội dung</text>
+  <rect class="box" x="876" y="48" width="212" height="72" rx="13"/>
+  <text class="hi" x="982" y="78">Amazon CloudWatch</text>
+  <text class="small" x="982" y="101">Logs</text>
+  <path class="line" d="M982 189V120M982 269V355M982 310H694V355"/>
+</svg>

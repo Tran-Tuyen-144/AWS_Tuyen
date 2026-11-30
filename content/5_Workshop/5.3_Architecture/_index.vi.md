@@ -1,29 +1,24 @@
 ---
-title: "Kiến trúc"
+title: "Kiến trúc và luồng dữ liệu"
 weight: 3
 chapter: false
 pre: "<b>5.3.</b> "
-description: "HTTPS từ trình duyệt, OAC ký yêu cầu và bucket policy."
-searchTerms: "sơ đồ kiến trúc drawio oac cloudfront s3 riêng tư"
+description: "Giao diện React, các ranh giới tích hợp và dịch vụ AWS của nhóm."
+searchTerms: "Cloud Library React Vite frontend"
 ---
 
-{{< media src="images/architecture_vi.png" alt="Trình duyệt gửi HTTPS đến CloudFront. OAC ký yêu cầu tới bucket Amazon S3 riêng tư." caption="HTTPS cho người xem và yêu cầu được ký ở chặng đến origin" class="" >}}
+## kiến trúc nhóm
 
-{{< asset_link src="lab_frontend_static/kien_truc_s3_cloudfront.drawio" text="Tải sơ đồ chỉnh sửa được bằng draw.io" download="yes" >}}
+{{< media src="images/cloud_library_workshop/frontend_flow.svg?featherlight=false" alt="Trình duyệt dùng React, xác thực Cognito và gọi CloudFront. CloudFront phục vụ giao diện từ S3 và chuyển API đến API Gateway và Lambda. Lambda dùng DynamoDB và S3 nội dung." caption="Luồng ở mức tổng quan, đối chiếu với mã nguồn nhánh final." >}}
 
-## luồng yêu cầu
-
-1. Người xem mở `/` qua HTTPS. CloudFront dùng `index.html` làm tệp mặc định cho đường dẫn gốc.
-2. Khi cần lấy tệp từ origin, CloudFront dùng OAC để ký yêu cầu và gửi đến S3 REST endpoint theo vùng.
-3. S3 áp dụng bucket policy. Quyền đọc object được cấp cho dịch vụ CloudFront khi `AWS:SourceArn` xác định đúng distribution của bài lab.
-4. Trình duyệt gửi yêu cầu riêng cho `assets/style.css` qua cùng distribution. Bucket bật S3 Block Public Access.
-
-| Cấu hình | Giá trị trong bài |
+| Luồng từ frontend | Vai trò của thành phần |
 | --- | --- |
-| Origin | S3 REST endpoint theo vùng |
-| OAC | S3 · luôn ký · SigV4 |
-| Giao thức người xem | Chuyển HTTP sang HTTPS |
-| Tệp mặc định | `index.html` |
-| Quyền S3 | Bucket owner enforced · bật cả bốn mục chặn truy cập công khai |
+| Tải giao diện | CloudFront phân phối các tệp React/Vite từ bucket S3 riêng tư. OAC cho phép CloudFront lấy tệp từ origin. |
+| Đăng nhập và gọi API | Amazon Cognito quản lý danh tính. Frontend gửi thông tin phiên qua API và hiển thị phản hồi đăng nhập, hết phiên hoặc thiếu quyền. |
+| Danh mục, bản thảo, phiếu mượn | API Gateway và Lambda tiếp nhận yêu cầu. Backend kiểm tra quyền, còn DynamoDB lưu dữ liệu nghiệp vụ. |
+| Ảnh bìa và tài liệu | Amazon S3 giữ tệp. Khi luồng yêu cầu tải tệp, backend kiểm tra quyền và cấp URL ký phù hợp. |
+| Theo dõi lỗi | Nhóm dùng CloudWatch để xem lỗi backend. Frontend hiển thị phản hồi có thể thao tác được cho người dùng. |
 
-[AWS · Restrict access to an Amazon S3 origin](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html) · [AWS · Default root object](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DefaultRootObject.html) · [Bộ biểu tượng kiến trúc AWS](https://aws.amazon.com/architecture/icons/)
+Ở chế độ giao diện mẫu, dữ liệu thử giúp rà bố cục và thao tác. Trong bản gộp, frontend nhận dữ liệu qua adapter API. Các thao tác của độc giả, tác giả và nhân sự vẫn cần backend kiểm tra quyền theo vai trò.
+
+- [Mã gọi API và xử lý phiên](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/d9d2cd2437ce05b4bd1be67becebfaee2cdcbfc1/app/src/api/runtime.js) · [Mẫu hạ tầng của nhóm](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/d9d2cd2437ce05b4bd1be67becebfaee2cdcbfc1/app/infra/template.mjs)

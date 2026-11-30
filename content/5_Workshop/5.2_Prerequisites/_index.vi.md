@@ -1,28 +1,29 @@
 ---
-title: "Chuẩn bị"
+title: "Chuẩn bị và chạy dự án"
 weight: 2
 chapter: false
 pre: "<b>5.2.</b> "
-description: "Python để kiểm tra trên máy và AWS CLI để triển khai."
-searchTerms: "điều kiện chuẩn bị powershell python aws cli"
+description: "Chạy nhánh final bằng Node.js và PowerShell."
+searchTerms: "Cloud Library React Vite frontend"
 ---
 
-## thực hành cục bộ
+## yêu cầu
 
-Chuẩn bị Python 3, trình duyệt và PowerShell. Từ thư mục mã nguồn đã giải nén, vào thư mục lab và chạy hai lệnh.
+Cần Git, Node.js từ **22.12**, npm và kết nối Internet. Các lệnh thực hiện trong PowerShell. Nếu đã có repo, chuyển sang nhánh `final` và vào thư mục `app`.
 
 ```powershell
-Set-Location .\static\lab_frontend_static
-py -3 verify_lab.py
-py -3 check_hosting.py
+git clone --branch final --single-branch https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem.git
+cd CloudLibraryManagementSystem/app
+npm ci
+npm start
 ```
 
-Lệnh đầu đóng gói và giải nén ZIP tạm, sau đó mở máy chủ loopback để thử ba yêu cầu HTTP. Lệnh thứ hai đọc JSON và rà các thuộc tính dùng trong bài. Nếu máy dùng lệnh `python` thì thay `py -3` bằng `python`.
+Mở địa chỉ terminal in ra, mặc định `http://127.0.0.1:5173/`. Launcher phục vụ giao diện đã build và chuyển tiếp API tới máy chủ AWS dùng chung theo `share.config.json`. Chế độ này cần backend của nhóm đang hoạt động.
 
-- {{< asset_link src="lab_frontend_static/verify_lab.py" text="Script kiểm tra gói và HTTP" download="yes" >}}
-- {{< asset_link src="lab_frontend_static/check_hosting.py" text="Script rà cấu hình" download="yes" >}}
-- {{< asset_link src="lab_frontend_static/hosting_template.json" text="Mẫu CloudFormation" download="yes" >}}
+## kiểm tra giao diện
 
-## khi triển khai AWS
+1. Mở danh mục, lọc theo tên hoặc thể loại và mở chi tiết sách.
+2. Đăng nhập bằng tài khoản kiểm thử được cấp khi kiểm tra yêu thích, tiến độ đọc hoặc thông báo.
+3. Dùng môi trường thử nghiệm và dữ liệu đã thống nhất khi kiểm tra lưu bản thảo hay tạo phiếu mượn. Các thao tác lưu trên bản chạy chung có thể ghi vào dữ liệu của nhóm.
 
-Mở AWS CloudShell trong tài khoản được cấp quyền quản lý CloudFormation, S3 và CloudFront. Lần thực hành này dùng Sydney (`ap-southeast-2`) cho stack CloudFormation và bucket S3. CloudFront là dịch vụ toàn cầu. Khi chạy lại, xác nhận Region được phép sử dụng trong tài khoản lab.
+- [Hướng dẫn chạy từ mã nguồn final](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/d9d2cd2437ce05b4bd1be67becebfaee2cdcbfc1/README.md)

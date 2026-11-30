@@ -1,23 +1,25 @@
 ---
-title: "Clean up"
+title: "Closing the workshop"
 weight: 6
 chapter: false
 pre: "<b>5.6.</b> "
-description: "Remove practice objects and delete the lab stack."
-searchTerms: "cleanup delete stack s3 bucket"
+description: "Stop the development session and handle test data within scope."
+searchTerms: "Cloud Library React Vite frontend"
 ---
 
-## after an AWS test run
+## on the development machine
 
-Use the values obtained from the lab stack. Verify that the bucket contains only the practice objects and that the stack name belongs to this lab. Remove the two sample objects before deleting the stack. CloudFormation can then remove the bucket, the distribution and OAC.
+1. Press `Ctrl+C` in the terminal running `npm start` or Vite.
+2. Retain the build and checksum needed for handover. After keeping the required copy, the local `dist/` directory can be removed and recreated with `npm run build`.
+3. Capture only the test data needed for your evidence and sign out of the test account.
 
+## in the shared environment
 
-```bash
-aws s3 rm "s3://$bucket/index.html" --region "$region"
-aws s3 rm "s3://$bucket/assets/style.css" --region "$region"
-aws cloudformation delete-stack --stack-name "$stack" --region "$region"
-aws cloudformation wait stack-delete-complete --stack-name "$stack" --region "$region"
-```
+The walkthrough uses existing infrastructure. If you created approved test records, remove only those records through the team's authorized process. The team operations owners manage changes to shared buckets, tables, user pools, and distributions.
 
 
-If deletion fails, check the CloudFormation events. An object still present in the bucket or a CloudFront distribution taking time to disable can affect deletion. A local-only run leaves its temporary directory automatically after the script exits.
+## cost control during testing
+
+A local frontend can send requests to the shared AWS backend. Prefer read actions and small test datasets when checking the interface. When the team estimates a separate test environment, record API request count, Lambda duration, S3 storage, and CloudFront traffic, then reconcile the estimate with the corresponding environment's monitoring data.
+
+- [Team source and operations guide](https://github.com/Tran-Tuyen-144/CloudLibraryManagementSystem/blob/d9d2cd2437ce05b4bd1be67becebfaee2cdcbfc1/README.md)
