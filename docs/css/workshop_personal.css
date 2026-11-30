@@ -42,3 +42,49 @@
   #body th, #body td { padding: .5rem; font-size: .875rem; }
   #body .workshop-figure img { max-height: none; }
 }
+
+/* Keep the Learn-style navigation and give long report pages room to read. */
+#sidebar {
+  --MENU-SECTIONS-BG-color: #202832;
+  --MENU-HEADER-BG-color: #283e5b;
+  --MENU-SECTIONS-ACTIVE-BG-color: #18212b;
+  --MENU-SECTION-ACTIVE-CATEGORY-BG-color: #f2f6fb;
+  --MENU-SECTION-ACTIVE-CATEGORY-color: #1b3553;
+}
+#sidebar #header-wrapper { border-bottom: 2px solid #d99547; }
+#sidebar ul.topics > li > a { padding-block: .18rem; }
+#sidebar ul li.active > a { box-shadow: inset 3px 0 #cc812e; }
+#sidebar ul li.active > a b { opacity: .8; }
+#body .padding { max-width: 1360px; margin-inline: auto; padding: 2.2rem clamp(2rem, 5vw, 5.25rem); }
+#body #top-bar { border: 1px solid #dde5ee; border-radius: 4px; background: #f5f8fb; }
+#body #body-inner > h1 {
+  margin: 1.65rem 0 2rem;
+  color: #192e47;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+}
+#body #body-inner > h2 { font-weight: 650; }
+#body #body-inner > h3 { margin-top: 1.8rem; font-weight: 650; }
+#body #body-inner > table thead th { background: #edf3f9; color: #1b344d; }
+#body #body-inner > table tbody tr:nth-child(even) { background: #f8fafd; }
+#body #body-inner > .workshop-page-list {
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #dfe6ee;
+}
+#body .workshop-page-list > li {
+  padding: .68rem .2rem;
+  border-bottom: 1px solid #dfe6ee;
+}
+#body .workshop-page-list > li span { margin-bottom: 0; }
+#body .proposal-evidence img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  border: 1px solid #dfe6ee;
+  background: #fff;
+}
+@media (max-width: 767px) {
+  #body .padding { padding: 1rem 1.15rem 2rem; }
+  #body #body-inner > h1 { margin-block: 1.25rem; }
+}
